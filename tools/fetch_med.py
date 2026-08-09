@@ -18,6 +18,7 @@ the data are unavailable.
 
 Standard library only.
 """
+import hashlib
 import json
 import os
 import sys
@@ -44,6 +45,16 @@ OUT_DIR = os.path.join(ROOT, "data", "med")
 # upstream changed, and that is worth noticing rather than silently absorbing.
 EXPECTED_ROWS = 5291
 EXPECTED_HEADER_PREFIX = "grpvar,file,codanum,loc,nclicks,duration,ICI1"
+
+# Exact fingerprint of the file experiment 11 was run against.
+#
+# This lives here, in a tracked file, on purpose. `experiments/**/artifacts/`
+# is gitignored as regenerable, so the sha256 the tools record at runtime is
+# never committed — leaving nothing in version control to say WHICH version of
+# an externally-hosted deposit produced a published number. A deposit can be
+# revised in place; a registration can be superseded. Pinning it here is the
+# only part of that chain this repository controls.
+EXPECTED_SHA256 = "67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71"
 
 
 def get(url):
@@ -106,14 +117,19 @@ def main():
     if not os.path.exists(primary):
         sys.exit("FAILED: primary file not fetched")
 
-    with open(primary, encoding="utf-8") as fh:
-        lines = fh.read().strip().split("\n")
+    with open(primary, "rb") as fh:
+        blob = fh.read()
+    sha = hashlib.sha256(blob).hexdigest()
+    lines = blob.decode("utf-8").strip().split("\n")
     rows = len(lines) - 1
     ok_head = lines[0].startswith(EXPECTED_HEADER_PREFIX)
+    ok_sha = sha == EXPECTED_SHA256
     print(f"\n{primary}")
     print(f"  rows   {rows:,} (expected {EXPECTED_ROWS:,}) {'ok' if rows == EXPECTED_ROWS else 'CHANGED'}")
     print(f"  header {'ok' if ok_head else 'CHANGED — column order differs from what the tools assume'}")
-    if rows != EXPECTED_ROWS or not ok_head:
+    print(f"  sha256 {sha}")
+    print(f"         {'matches the file experiment 11 was run against' if ok_sha else 'DIFFERS from the pinned fingerprint'}")
+    if rows != EXPECTED_ROWS or not ok_head or not ok_sha:
         sys.exit("upstream file differs from what experiment 11 was run against — "
                  "re-verify before trusting any statistic")
     print("\nready: node tools/med_clan_check.mjs")

@@ -452,18 +452,32 @@ corrections they forced, are preserved verbatim in the repository
 **Licensing note.** The Sharma et al. article is CC BY 4.0, but the data
 deposit itself (dialogue corpus, rhythm classifications, ornamentation
 flags) carries no license file. We therefore redistribute none of it: the
-repository ships a fetch script (`tools/fetch_corpus.py`) that retrieves
-every input from the authors' own deposit, plus provenance metadata
-recording source and alignment validation. All statistics reported here
-derive from those fetched inputs.
+repository ships fetch scripts that retrieve every input from the authors'
+own deposit, plus provenance metadata recording source and alignment
+validation. All statistics reported here derive from those fetched inputs.
+
+**Provenance pin.** The deposit is a GitHub repository with no release tags,
+so its default branch is a moving target: an upstream correction would change
+every statistic below with nothing to announce it. Both fetch scripts are
+therefore pinned to upstream commit `7228c8ee` (2024-03-05, the only commit
+that has ever touched these files) and verify each input's SHA-256 against the
+exact bytes these results were computed from — on cached files as well as
+fresh downloads. A mismatch stops the run rather than silently producing
+different numbers.
 
 ```bash
-python3 tools/fetch_corpus.py
-node    tools/exp08_turn_taking.mjs        # §5.1
-node    tools/exp09_rubato_ornament.mjs    # §5.2–5.3 (registered arms)
-node    tools/exp09_posthoc.mjs            # §5.2–5.3 (post-hoc arms, flagged)
-node    tools/exp10_rubato_provenance.mjs  # §6 rubato-c row
+python3 tools/fetch_corpus.py                         # DominicaCodas.csv + sperm-whale-dialogues.csv
+./wham/.venv/bin/python tools/fetch_sharma_labels.py  # ornaments.p, rhythms.p; runs alignment gate G1
+node tools/exp08_turn_taking.mjs        # §5.1
+node tools/exp09_rubato_ornament.mjs    # §5.2–5.3 (registered arms)
+node tools/exp09_posthoc.mjs            # §5.2–5.3 (post-hoc arms, flagged)
+node tools/exp10_rubato_provenance.mjs  # §6 rubato-c row
 ```
+
+The label fetcher needs NumPy (the class centroids are pickled arrays) and so
+runs under the project virtualenv; the corpus fetcher is standard library only.
+Pickles are disassembled with `pickletools` and rejected unless every GLOBAL
+opcode is a known NumPy constructor, before any load.
 
 ## References
 

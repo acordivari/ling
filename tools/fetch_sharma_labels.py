@@ -31,6 +31,7 @@ Writes data/sharma_labels/labels.json. Nothing is redistributed; data/ is
 gitignored and the deposit carries no LICENSE file.
 """
 
+import hashlib
 import io
 import json
 import os
@@ -42,8 +43,25 @@ import sys
 import urllib.error
 import urllib.request
 
+# Pinned to the same upstream commit as tools/fetch_corpus.py, for the same
+# reason: `main` is mutable, these pickles feed experiments 09 and 10, and a
+# silent upstream change would alter published numbers with nothing to announce
+# it. Verified 2026-08-08: the files at this commit are byte-identical to the
+# copies those experiments were run against.
+UPSTREAM_COMMIT = "7228c8eed2cc"
 BASE = ("https://raw.githubusercontent.com/pratyushasharma/"
-        "sw-combinatoriality/main/data")
+        f"sw-combinatoriality/{UPSTREAM_COMMIT}/data")
+
+EXPECTED_SHA256 = {
+    "ornaments.p":
+        "8e37ba3e6ee9938286cc255be0a5fd07067fd8aa4b0393c8978e9968c1655f1d",
+    "rhythms.p":
+        "cd204bef55e7c296ac7f035babfc71b0e34ee8f81ad286c3e430186bc9f2238b",
+    "mean_codas.p":
+        "3031e571b1fb0afab4db9757562319a33cdb19b356a1858a117f2279a8d85019",
+    "tempos-dict.p":
+        "a50b255d157577b6e1eb5de95442791d57c6257465cf825faffa1113e4c5a6bf",
+}
 FILES = ["ornaments.p", "rhythms.p", "mean_codas.p", "tempos-dict.p"]
 
 # Only these may appear as GLOBAL opcodes. numpy is expected for the centroid
@@ -70,6 +88,7 @@ except Exception:  # noqa: BLE001
 def fetch(name):
     path = os.path.join(DATA_DIR, name)
     if os.path.exists(path):
+        verify_sha(name, path)
         return path
     os.makedirs(DATA_DIR, exist_ok=True)
     url = f"{BASE}/{name}"
@@ -86,7 +105,28 @@ def fetch(name):
                            check=True, timeout=60)
         except (subprocess.SubprocessError, OSError):
             sys.exit(f"  fetch failed ({e}); download {url} to {path} manually")
+    verify_sha(name, path)
     return path
+
+
+def verify_sha(name, path):
+    """Stop if a label file is not the one the published numbers came from.
+
+    Applies to cached files as well as fresh downloads: an unverified cache is
+    exactly how a silently-changed input would survive into a result.
+    """
+    expected = EXPECTED_SHA256.get(name)
+    if not expected:
+        return
+    with open(path, "rb") as f:
+        got = hashlib.sha256(f.read()).hexdigest()
+    if got != expected:
+        sys.exit(f"  sha256 MISMATCH for {name}\n"
+                 f"    expected {expected}\n"
+                 f"    got      {got}\n"
+                 f"  Pinned commit {UPSTREAM_COMMIT} no longer serves the bytes\n"
+                 f"  experiments 09 and 10 were computed from. Do not re-run them\n"
+                 f"  against this file until the difference is understood.")
 
 
 def globals_in(path):

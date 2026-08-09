@@ -19,6 +19,7 @@ change, upstream changed, and that is worth noticing rather than silently
 absorbing.
 """
 import csv
+import hashlib
 import json
 import os
 import re
@@ -27,13 +28,44 @@ import subprocess
 import urllib.request
 from collections import Counter
 
-RAW_URL = ("https://raw.githubusercontent.com/pratyushasharma/"
-           "sw-combinatoriality/main/data/DominicaCodas.csv")
+# Pinned to a commit, not to `main`.
+#
+# `main` is a moving target: if upstream pushes a correction, this script would
+# silently fetch different data and every statistic in experiments 01 and 08-10
+# — and in the manuscript that quotes them — would regenerate to different
+# numbers with nothing to announce the change. The deposit carries no LICENSE
+# and no release tags, so a commit sha is the only stable handle it offers.
+#
+# 7228c8ee (2024-03-05) is the ONLY commit that has ever touched these files,
+# and its contents are byte-identical to the copies every experiment here was
+# run against (verified 2026-08-08 by sha256, below).
+UPSTREAM_COMMIT = "7228c8eed2cc"
+UPSTREAM_BASE = (f"https://raw.githubusercontent.com/pratyushasharma/"
+                 f"sw-combinatoriality/{UPSTREAM_COMMIT}/data")
+RAW_URL = f"{UPSTREAM_BASE}/DominicaCodas.csv"
+
+# sperm-whale-dialogues.csv is fetched here too, and that is a fix rather than
+# a tidy-up: no script in this repository downloaded it. `fetch_sharma_labels.py`
+# READS it and every experiment 08-10 tool depends on it, but it arrived by
+# hand, so a fresh clone could not reproduce those experiments — or the
+# manuscript that quotes them — at all.
+DIALOGUES_URL = f"{UPSTREAM_BASE}/sperm-whale-dialogues.csv"
+
+# sha256 of the exact files the published statistics were computed from.
+# Checked after download; a mismatch means the pinned commit itself changed
+# (force-push or repository replacement), which is worth stopping for.
+EXPECTED_SHA256 = {
+    "DominicaCodas.csv":
+        "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45",
+    "sperm-whale-dialogues.csv":
+        "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2",
+}
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
 OUT_DIR = os.path.join(ROOT, "explorer", "data")
 CSV_PATH = os.path.join(DATA_DIR, "DominicaCodas.csv")
+DIALOGUES_PATH = os.path.join(DATA_DIR, "sperm-whale-dialogues.csv")
 OUT_PATH = os.path.join(OUT_DIR, "coda-corpus.json")
 
 # ICIs are stored as integer 1/SCALE seconds. Millisecond rounding was measured
@@ -77,15 +109,18 @@ def parse_date(s):
     return f"{y:04d}-{mo:02d}-{d:02d}"
 
 
-def download():
-    os.makedirs(DATA_DIR, exist_ok=True)
-    if os.path.exists(CSV_PATH):
-        print(f"  cached  {CSV_PATH} ({os.path.getsize(CSV_PATH):,} bytes)")
+def download_one(url, path):
+    """Fetch `url` to `path` unless already present; verify either way."""
+    name = os.path.basename(path)
+    if os.path.exists(path):
+        with open(path, "rb") as f:
+            verify_sha(name, f.read())          # cached files are checked too
+        print(f"  cached  {path} ({os.path.getsize(path):,} bytes)")
         return
-    print(f"  fetching {RAW_URL}")
+    print(f"  fetching {url}")
     body = None
     try:
-        with urllib.request.urlopen(RAW_URL, timeout=60) as r:
+        with urllib.request.urlopen(url, timeout=60) as r:
             body = r.read()
     except Exception as e:
         # A stock macOS python3 often has no CA bundle wired up, so urllib fails
@@ -95,17 +130,41 @@ def download():
         print(f"  urllib failed ({type(e).__name__}); falling back to curl")
         try:
             body = subprocess.run(
-                ["curl", "-sSL", "--fail", RAW_URL],
+                ["curl", "-sSL", "--fail", url],
                 check=True, capture_output=True, timeout=120).stdout
         except Exception as e2:
             sys.exit(f"  download failed: {e2}\n"
-                     f"  fetch it manually into {CSV_PATH}\n"
-                     f"  from {RAW_URL}")
+                     f"  fetch it manually into {path}\n"
+                     f"  from {url}")
     if not body or len(body) < 1000:
         sys.exit(f"  download returned {len(body or b'')} bytes — that is not the corpus")
-    with open(CSV_PATH, "wb") as f:
+    verify_sha(name, body)
+    with open(path, "wb") as f:
         f.write(body)
-    print(f"  saved    {CSV_PATH} ({len(body):,} bytes)")
+    print(f"  saved    {path} ({len(body):,} bytes)")
+
+
+def download():
+    os.makedirs(DATA_DIR, exist_ok=True)
+    download_one(RAW_URL, CSV_PATH)
+    download_one(DIALOGUES_URL, DIALOGUES_PATH)
+
+
+def verify_sha(name, blob):
+    """Stop if a fetched file is not the one the published numbers came from."""
+    expected = EXPECTED_SHA256.get(name)
+    if not expected:
+        return
+    got = hashlib.sha256(blob).hexdigest()
+    if got == expected:
+        print(f"  sha256   {got[:16]}... matches the pinned version")
+        return
+    sys.exit(f"  sha256 MISMATCH for {name}\n"
+             f"    expected {expected}\n"
+             f"    got      {got}\n"
+             f"  The pinned commit {UPSTREAM_COMMIT} no longer serves the bytes this\n"
+             f"  project's statistics were computed from. Do not re-run any experiment\n"
+             f"  against this file until the difference is understood and recorded.")
 
 
 def clean(rows):
