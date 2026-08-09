@@ -1,7 +1,10 @@
-# Ornamentation and rubato in sperm whale codas: an independent, pre-registered control using the authors' own classifications
+# Exchange-level claims about sperm whale codas under independent, pre-registered control: overlap without turn-taking, ornamentation as composition, rubato as robust structure
 
-**Status: DRAFT, complete through experiment 10. Nothing here has been
-submitted anywhere.**
+**Status: DRAFT, revised 2026-08-08 to carry experiment 08 (exchange
+structure) alongside experiments 09–10. Nothing here has been submitted
+anywhere. References [3]–[5] verified against primary sources 2026-08-08
+(Crossref/OpenReview/publisher records); [4] is a lightly-reviewed workshop
+paper and is characterised as such.**
 
 Author: Andrew Cordivari
 Code and data: `github.com/<user>/ling` (all inputs public; every statistic
@@ -15,14 +18,28 @@ Sharma et al. (*Nat. Commun.* 15:3617, 2024) report that sperm whale codas
 carry a combinatorial "phonetic alphabet" built from four dimensions, two of
 which — rubato (smooth modulation of coda duration across an exchange) and
 ornamentation (an extra click marking sequence edges) — are properties of coda
-*sequences* rather than of codas. Fifteen months and 60+ citations after
-publication, no formal independent evaluation of these claims exists. We test
-both, using the authors' own per-coda rhythm classifications and ornamentation
-flags (public deposit, alignment validated at 95.65% with all mismatches
-confined to one residual class), under two controls the original analyses do
-not apply jointly: stratification by rhythm-class composition, and a sweep of
-the sequence-segmentation threshold. Both tests were pre-registered with the
-prediction that neither feature survives; the prediction was half wrong.
+*sequences* rather than of codas. Sequence-level claims presuppose a model of
+the exchange itself, and the prevailing model — conversation-like alternation —
+has recently acquired published support in the form of next-coda
+predictability [3, 4]. Twenty-seven months and 60+ citations after
+publication, no formal independent evaluation of any of these claims exists.
+We pre-registered and ran three tests on the authors' own public deposit.
+First, the exchange itself: across an eight-surrogate null ladder, **no
+turn-taking signal survives**. The apparent alternation excess is fully
+explained by shared activity periods — its z-score is 0 against surrogates
+that preserve the local co-activity envelope — while the structure that does
+survive runs the other way: 39.0% of adjacent cross-speaker codas overlap in
+time, against 18.4–25.6% in every surrogate family (z = 9.6–12.7, permutation
+floor p = 0.0005). On this corpus, sperm whale exchanges are chorus-like, not
+conversation-like, and next-coda predictability is what a shared envelope
+produces rather than evidence of turns. Second and third, the two
+sequence-level alphabet dimensions, using the authors' own per-coda rhythm
+classifications and ornamentation flags (alignment validated at 95.65% with
+all mismatches confined to one residual class), under two controls the
+original analyses do not apply jointly: stratification by rhythm-class
+composition, and a sweep of the sequence-segmentation threshold. Both tests
+were pre-registered with the prediction that neither feature survives; the
+prediction was half wrong.
 Ornamentation's positional association is a segmentation artifact by the
 pre-registered criterion: it appears only at segmentation cuts of 10–15 s —
 bracketing the 10 s window inside the flag's own operational definition — and
@@ -67,6 +84,25 @@ These claims matter beyond cetology: they are the empirical basis for the
 work on whale vocalisation. Yet as of August 2026 the PMC record shows no
 Matters Arising, no Comment, and no correction, and we find no published
 independent statistical evaluation.
+
+Both sequence-level dimensions also rest on an unexamined presupposition:
+that a "sequence" or "exchange" is a conversation-like object in which
+animals respond to one another. That presupposition has since acquired
+published support of a specific kind — *predictability*. Assayag et al.
+[3] report that the structure of the next coda from one whale in a Dominica
+pair is predictable from up to ten preceding codas of the other, using a
+"Coda Break" metric signed so that negative values quantify overlap. A
+sequence model trained on the same annotation corpus analysed here [4]
+reports order dependence and long-range dependencies on up to eight
+preceding codas; its preprint abstract described the exchanges as
+exhibiting "predictable turn-taking," a phrase the camera-ready abstract no
+longer carries — there, turn-taking enters only as a category within the
+model's input tokens, not as a tested claim about exchange timing.
+Predictability, however, is compatible with two very different generating
+processes: alternating response, and simultaneous calling driven by a
+shared activity envelope. No published analysis of this corpus separates
+them with surrogates. We therefore test the exchange model first, before
+testing the two dimensions that presuppose it.
 
 Two features of the corpus make an independent control both necessary and
 unusually clean. Necessary, because the two context-sensitive claims are
@@ -141,16 +177,41 @@ leverage (259.7–429.8 by the harmonic-mass convention, against the floor of
 
 ## 4. Methods
 
+**S0 (exchange structure).** Run first, because S1 and S2 presuppose its
+answer. The design turns on a structural fact: a whale cannot overlap
+itself, so every pair of codas that overlap in time is necessarily
+attributed to two animals, and before any filtering 40.55% (908/2,239) of
+adjacent cross-speaker pairs in this corpus overlap. Those are switches
+forced by simultaneity, carrying no information about turn-taking. We
+therefore score two statistics over *admissible* pairs only — a pair is
+admissible when coda *i*+1 begins after coda *i* ends, so that both a
+same-speaker and a cross-speaker continuation were physically possible:
+(1) the **switch rate**, the fraction of admissible adjacent pairs where the
+speaker changes; and (2) the **median switch gap**, onset-to-onset time at
+admissible switches. Overlap itself is scored *before* the admissibility
+filter — it is precisely the quantity the filter removes. Three surrogate
+families, each controlling what the previous ignores: **N1**, naive label
+shuffle (destroys everything; included to show what it inflates); **N2**,
+speaker rotation — a rigid random shift of one speaker's entire timeline,
+preserving every within-speaker interval so the surrogate never asks a whale
+to overlap itself (the primary null); **N3**, local jitter, swept over
+windows of ±2, 5, 10, 20, 45 and 90 s — an effect that is genuine response
+contingency must survive small windows, where the surrogate still shares the
+observed co-activity envelope; an effect that appears only at large windows
+is co-activity, not contingency. Pre-registered prediction: the switch rate
+is null under N2; no strong prediction for the gap. What would falsify it: a
+switch rate surviving N2 and N3 at small windows.
+
 **Sequences.** The deposit ships no sequence definition. We define a sequence
 as consecutive codas by the same speaker within one recording, separated by
 silence (offset-to-onset) of at most GAP seconds, and sweep GAP over
 {3, 5, 10, 15, 30} s as a pre-registered falsification device: a statistic
 that a segmentation parameter can switch on and off is measuring the cut.
-Same-speaker sequences are deliberate: 39.0% of adjacent cross-speaker coda
-pairs overlap in time (against 18.4–25.6% in eight surrogate families;
-z = 9.6–12.7) and no turn-taking signal survives rotation nulls, so a
-cross-speaker "exchange" mixes two animals with different duration means —
-which would manufacture sequence-level duration structure outright.
+Same-speaker sequences are deliberate, and S0's result (§5.1) is the
+license: no turn-taking signal survives any surrogate, and overlap far
+exceeds chance, so a cross-speaker "exchange" is not an empirically
+supported unit on this corpus — and mixing two animals with different
+duration means would manufacture sequence-level duration structure outright.
 
 **S1 (ornamentation).** Δ = P(ornamented | sequence-final) −
 P(ornamented | non-final), two arms with the identical observed statistic:
@@ -175,7 +236,54 @@ Everything is seeded and byte-for-byte reproducible.
 
 ## 5. Results
 
-### 5.1 Ornamentation does not survive; the initial-position claim never fires
+### 5.1 No turn-taking; overlap far above chance
+
+Universe after G0: 65 two-speaker recordings, 1,192 codas, 839 admissible
+pairs, 448 admissible switches (3,083 of 3,840 codas retained by the gate).
+
+| null | overlap | z | p | switch rate | z | p |
+|---|---|---|---|---|---|---|
+| **(observed)** | **0.390** | | | **0.534** | | |
+| N1 naive label shuffle | 0.256 | 10.4 | **0.0005** | 0.499 | 2.2 | 0.0190 |
+| N2 speaker rotation | 0.212 | 10.8 | **0.0005** | 0.646 | −8.1 | 1.0000 |
+| N3 jitter ±2 s | 0.252 | 9.6 | **0.0005** | 0.538 | −0.3 | 0.6212 |
+| N3 jitter ±5 s | 0.235 | 11.1 | **0.0005** | 0.533 | 0.0 | 0.4958 |
+| N3 jitter ±10 s | 0.231 | 11.1 | **0.0005** | 0.510 | 1.7 | 0.0370 |
+| N3 jitter ±20 s | 0.219 | 12.0 | **0.0005** | 0.491 | 3.0 | 0.0025 |
+| N3 jitter ±45 s | 0.199 | 12.7 | **0.0005** | 0.428 | 7.1 | 0.0005 |
+| N3 jitter ±90 s | 0.184 | 12.4 | **0.0005** | 0.335 | 13.0 | 0.0005 |
+
+**Overlap survives everything.** 39.0% of adjacent cross-speaker coda pairs
+overlap in time, against 18.4–25.6% across all eight surrogates — z from 9.6
+to 12.7, p = 0.0005 (the permutation floor) in every arm, including ±2 s
+jitter, which preserves the local co-activity envelope almost exactly.
+
+**The switch rate is co-activity, exactly as pre-registered.** At ±2–5 s
+jitter — surrogates that still share the observed envelope — the switch-rate
+z is 0. The apparent alternation appears only as the window widens and
+co-activity is destroyed (z = +13.0 at ±90 s); the naive z = +2.2 measures
+shared activity periods, not turn-taking. Against rotation the sign inverts
+(z = −8.1): whales alternate *less* than a scrambled arrangement, which is
+what two animals producing runs of their own codas will do. The median
+switch gap is reported in the repository and discounted here: surrogates
+admit 930–972 admissible pairs against the observed 839, so the comparison
+is not like-with-like — and that difference is itself the overlap finding
+seen from another angle.
+
+**The annotation-artifact check.** The serious alternative reading is an
+annotator splitting one whale's click train into two overlapping codas
+attributed to two animals. Dual-tag deployments give an independent check
+using exactly the duplication G0 removes: two tags on two animals record the
+same encounter from different vantage points, and if overlap were
+idiosyncratic attribution error on one channel the two tags would disagree.
+The three best-sampled deployments agree closely (0.413 vs 0.470; 0.583 vs
+0.611; 0.333 vs 0.333), and the pooled rate without any deduplication is
+0.406 against 0.390 after G0. This rules out random attribution error. It
+does not rule out a *systematic* one — the same pipeline processed both
+channels — and settling that requires the audio, which cannot currently be
+joined to these annotations by any public procedure.
+
+### 5.2 Ornamentation does not survive; the initial-position claim never fires
 
 | GAP | Δ observed | naive null (z, p) | stratified null (z, p) |
 |---|---|---|---|
@@ -210,7 +318,7 @@ fails is specifically the claim that ornamentation marks sequence edges in a
 way that survives composition control at more than a privileged segmentation
 scale.
 
-### 5.2 Rubato survives everything we could throw at it
+### 5.3 Rubato survives everything we could throw at it
 
 | GAP | fragments | r observed | S2 null (z) | S2b null (z) | p (both) |
 |---|---|---|---|---|---|
@@ -250,6 +358,42 @@ machinery.
 | Ornaments mark sequence ends (OR 1.71) | **Cut-dependent**: survives only at 10–15 s, bracketing the flag's own 10 s definitional window; a third to half of the naive effect is class composition |
 | Ornamented codas rhythmically closer to neighbours minus final click | Untested here |
 
+### 6.1 Relation to exchange-prediction work
+
+Two recent results report that the next coda in a Dominica exchange is
+predictable: Assayag et al. [3] from up to ten preceding codas of the
+partner whale, and a sequence model of the annotation corpus analysed here
+[4], whose next-coda perplexity rises 22.7% when input order is shuffled.
+Neither statistic is reproduced here, and nothing above refutes either
+analysis. What §5.1 adds is the missing surrogate discipline for
+*interpreting* them. Two animals synchronised by a shared activity envelope
+are mutually predictable by construction; predictability alone cannot
+distinguish response from co-activity, and on this corpus the co-activity
+reading wins every arm in which the two are separable. Neither work makes
+that separation: Assayag et al.'s four null families shuffle feature
+assignments and coda types across pairs, and none preserves the joint
+activity envelope while destroying cross-whale coupling; [4] applies no
+surrogate to exchange timing at all. The one exchange-level statistic that
+survives all eight of our surrogates is overlap — the quantity Assayag et
+al.'s signed Coda Break metric encodes as its negative range and treats as
+continuous. Their sign convention shows they met this structure; whether
+their predictive model controls for it or feeds on it is a specific,
+checkable question that their published statistics do not answer and ours
+do not settle — their corpus is also not the public deposit analysed here,
+but a separately annotated 3,933-coda Dtag corpus, so the question has two
+registrable branches (audit and replication). Two further points of
+contact. First, [4]'s own input-ablation reports that removing
+ornamentation and rubato does not significantly affect next-coda
+prediction — an independent instrument arriving at a conclusion consistent
+with §5.2's null on the positional claim. Second, what our result
+establishes about the framing: the conversation model's load-bearing
+assumption — that whales wait — is not merely unsupported on this corpus;
+its opposite is what survives control. A model of coda exchanges compatible
+with high overlap, envelope-level synchrony and no latency structure —
+chorusing, in the comparative literature's vocabulary — predicts every
+exchange-level result reported here, including the predictability that
+motivated the conversational reading.
+
 ## 7. What this does and does not show
 
 This is not a refutation of Sharma et al.'s analysis: their tests use
@@ -259,6 +403,17 @@ two context-sensitive dimensions denotes structure robust to the two most
 dangerous degrees of freedom in sequence-level corpus analysis. Rubato is
 such structure. Ornamentation's positional signature, on this corpus and
 under these controls, is not.
+
+The exchange result carries its own scope limits. It licenses nothing about
+meaning: response contingency is not semantics, and its absence is not the
+absence of communication — chorusing, overlapping display and simultaneous
+signalling are communicative in many taxa. What fails is one specific and
+widely assumed model of what sperm whale exchanges are. It licenses nothing
+about who responds to whom: speaker indices are per-recording, and the same
+index in two recordings is not the same animal. And it is timing only —
+whether a coda resembles what it overlaps is a separate question, one the
+matching and mirroring literature [3, 5] addresses with different
+instruments.
 
 Rubato's survival is a statement about structure, not use. Smooth tempo
 modulation is what respiration, arousal or dive phase would also produce.
@@ -285,14 +440,30 @@ rhythm inventory; a finer inventory could in principle re-absorb some
 within-class smoothness as composition — but that inventory is the paper's
 own, so the claims are tested on their own terms.
 
-## 8. Reproducibility
+## 8. Reproducibility, data and code availability
 
-All inputs are public (the authors' Zenodo/GitHub deposit). The analysis
-pipeline is deterministic: fixed seeds, exact permutation enumeration where
-feasible, and artifacts that reproduce byte-for-byte. Pre-registrations,
-including the wrong predictions and the corrections they forced, are
-preserved verbatim in the repository (`experiments/09-rubato-ornamentation/`,
+All inputs are public. The analysis pipeline is deterministic: fixed seeds,
+exact permutation enumeration where feasible, and artifacts that reproduce
+byte-for-byte. Pre-registrations, including the wrong predictions and the
+corrections they forced, are preserved verbatim in the repository
+(`experiments/08-turn-taking/`, `experiments/09-rubato-ornamentation/`,
 `experiments/10-rubato-provenance/`).
+
+**Licensing note.** The Sharma et al. article is CC BY 4.0, but the data
+deposit itself (dialogue corpus, rhythm classifications, ornamentation
+flags) carries no license file. We therefore redistribute none of it: the
+repository ships a fetch script (`tools/fetch_corpus.py`) that retrieves
+every input from the authors' own deposit, plus provenance metadata
+recording source and alignment validation. All statistics reported here
+derive from those fetched inputs.
+
+```bash
+python3 tools/fetch_corpus.py
+node    tools/exp08_turn_taking.mjs        # §5.1
+node    tools/exp09_rubato_ornament.mjs    # §5.2–5.3 (registered arms)
+node    tools/exp09_posthoc.mjs            # §5.2–5.3 (post-hoc arms, flagged)
+node    tools/exp10_rubato_provenance.mjs  # §6 rubato-c row
+```
 
 ## References
 
@@ -302,3 +473,13 @@ vocalisations. *Nat. Commun.* 15, 3617 (2024). doi:10.1038/s41467-024-47221-8
 [2] Gero, S., Whitehead, H. & Rendell, L. Individual, unit and vocal clan
 level identity cues in sperm whale codas. *R. Soc. Open Sci.* 3, 150372
 (2016).
+[3] Assayag, M., Gero, S., Paradise, O. & Diamant, R. Exploring statistical
+relations between coda sequences of Dominica sperm whale pairs.
+*Bioacoustics* 35(4), 472–500 (2026). doi:10.1080/09524622.2026.2684665
+[4] Sharma, P., Gero, S., Rus, D., Torralba, A. & Andreas, J. WhaleLM:
+finding structure and information in sperm whale vocalizations and behavior
+with machine learning. *NeurIPS 2025 Workshop on AI for Animal
+Communication* (2025); bioRxiv 10.1101/2024.10.31.621071.
+[5] Gubnitsky, G., Mevorach, Y., Gero, S., Gruber, D. F. & Diamant, R.
+Automatic detection and annotation of eastern Caribbean sperm whale codas.
+*Sci. Rep.* 15, 12790 (2025). doi:10.1038/s41598-025-97009-z
