@@ -1,0 +1,241 @@
+{
+  "experiment": "09-rubato-ornamentation",
+  "preregistered": {
+    "SEED": 909,
+    "ITERATIONS": 2000,
+    "GAPS": [
+      8
+    ],
+    "ALPHA": 0.05,
+    "MIN_LEVERAGE": 33.3,
+    "MIN_RUN_S1": 2,
+    "MIN_FRAG_S2": 3,
+    "NC_REPEATS": 40,
+    "NC_ITER": 1000
+  },
+  "gates": {
+    "g1": {
+      "agreement": 0.9565104166666667,
+      "residualClasses": [
+        17
+      ],
+      "mismatchesOutsideResidual": 0,
+      "pass": true
+    },
+    "g2": {
+      "zeroDuration": 8,
+      "allSingleClick": true,
+      "allInResidual": true
+    },
+    "g0": {
+      "keptCodas": 3083,
+      "totalCodas": 3840,
+      "pass": true
+    }
+  },
+  "observationUniverse": {
+    "codas": 2958,
+    "ornamented": 116,
+    "perClass": [
+      {
+        "cls": 10,
+        "n": 23,
+        "orn": 18,
+        "rate": 0.782608695652174
+      },
+      {
+        "cls": 16,
+        "n": 82,
+        "orn": 49,
+        "rate": 0.5975609756097561
+      },
+      {
+        "cls": 14,
+        "n": 8,
+        "orn": 3,
+        "rate": 0.375
+      },
+      {
+        "cls": 11,
+        "n": 34,
+        "orn": 8,
+        "rate": 0.23529411764705882
+      },
+      {
+        "cls": 7,
+        "n": 40,
+        "orn": 9,
+        "rate": 0.225
+      },
+      {
+        "cls": 9,
+        "n": 28,
+        "orn": 6,
+        "rate": 0.21428571428571427
+      },
+      {
+        "cls": 13,
+        "n": 46,
+        "orn": 4,
+        "rate": 0.08695652173913043
+      },
+      {
+        "cls": 8,
+        "n": 25,
+        "orn": 2,
+        "rate": 0.08
+      },
+      {
+        "cls": 6,
+        "n": 22,
+        "orn": 1,
+        "rate": 0.045454545454545456
+      },
+      {
+        "cls": 4,
+        "n": 418,
+        "orn": 4,
+        "rate": 0.009569377990430622
+      },
+      {
+        "cls": 2,
+        "n": 1921,
+        "orn": 12,
+        "rate": 0.006246746486205101
+      },
+      {
+        "cls": 0,
+        "n": 244,
+        "orn": 0,
+        "rate": 0
+      },
+      {
+        "cls": 5,
+        "n": 38,
+        "orn": 0,
+        "rate": 0
+      },
+      {
+        "cls": 3,
+        "n": 4,
+        "orn": 0,
+        "rate": 0
+      },
+      {
+        "cls": 12,
+        "n": 3,
+        "orn": 0,
+        "rate": 0
+      },
+      {
+        "cls": 1,
+        "n": 6,
+        "orn": 0,
+        "rate": 0
+      },
+      {
+        "cls": 15,
+        "n": 16,
+        "orn": 0,
+        "rate": 0
+      }
+    ]
+  },
+  "sweep": [
+    {
+      "gap": 8,
+      "runs": 595,
+      "multiRuns": 469,
+      "negGaps": 0,
+      "s1": {
+        "finals": 459,
+        "nonfinals": 2388,
+        "leverage": 382.9372840616807,
+        "informativeClasses": 15,
+        "observed": 0.024066410483791503,
+        "clickDeficit": 0.041200008758388584,
+        "naive": {
+          "nullMean": 0.0004507614324345029,
+          "z": 2.407808586258889,
+          "p": 0.02798600699650175,
+          "pGreater": 0.013993003498250875,
+          "pLess": 0.9945027486256871
+        },
+        "stratified": {
+          "nullMean": 0.011436505786010843,
+          "z": 1.5389204261235614,
+          "p": 0.1729135432283858,
+          "pGreater": 0.0864567716141929,
+          "pLess": 0.9550224887556222
+        },
+        "negativeControl": {
+          "ran": 40,
+          "fired": 2
+        }
+      },
+      "s2": {
+        "fragments": 385,
+        "singleClassFragments": 200,
+        "codas": 2659,
+        "massSeq": 2274,
+        "massSeqXclass": 2000,
+        "seq": {
+          "observed": 0.36444959003979593,
+          "nullMean": -0.11734498364599298,
+          "z": 15.155744379008798,
+          "p": 0.0004997501249375312,
+          "mono": [
+            {
+              "L": 4,
+              "n": 65,
+              "obs": 0.23076923076923078,
+              "null": 0.08319230769230879
+            },
+            {
+              "L": 5,
+              "n": 48,
+              "obs": 0.08333333333333333,
+              "null": 0.017052083333333266
+            },
+            {
+              "L": 6,
+              "n": 45,
+              "obs": 0.022222222222222223,
+              "null": 0.0028333333333333257
+            },
+            {
+              "L": 7,
+              "n": 33,
+              "obs": 0.09090909090909091,
+              "null": 0.00040909090909090886
+            },
+            {
+              "L": 8,
+              "n": 30,
+              "obs": 0.03333333333333333,
+              "null": 0.00005
+            }
+          ]
+        },
+        "seqXclass": {
+          "observed": 0.36444959003979593,
+          "nullMean": 0.09452388694896534,
+          "z": 12.27672461420343,
+          "p": 0.0004997501249375312
+        },
+        "negativeControl": {
+          "ran": 40,
+          "fired": 5
+        },
+        "negativeControlXclass": {
+          "ran": 40,
+          "fired": 2
+        }
+      }
+    }
+  ],
+  "verdict": {
+    "s1Survives": false,
+    "s2Survives": true
+  }
+}

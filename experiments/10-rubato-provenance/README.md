@@ -4,6 +4,23 @@
 [Result](#result). Matrix row 3; the registered predictions scored one hit,
 two misses, one unevaluated.**
 
+**Erratum, 2026-08-09.** The text below quotes Sharma et al. as reading rubato
+to be `"perceived and imitated"`. **That phrase does not appear in their
+paper.** Verified against the full text (PMC11076547), what they write is:
+
+> "we evaluated whether rubato is **perceived and controlled** by measuring
+> whales' ability to match their interlocutors' coda durations when chorusing."
+
+The distinction matters to this experiment specifically. "Controlled" is a
+claim about a whale governing its own output; "imitated" imports a copying
+mechanism the authors do not assert. This experiment's T3 arm tested
+cross-whale tempo covariation and reported a non-detection of *imitation* —
+which is a narrower target than the authors' own wording, and the
+non-detection should be read against "perceived and controlled" rather than
+against a copying claim they never made. No statistic, null or threshold is
+affected; the misquotation was in the framing only. Frozen text is left as
+written and corrected here.
+
 Freeze note: five adversarial review rounds (47 findings total: 27/11/4/5/0
 critical-or-major by round, four personas — statistics, bioacoustics,
 segmentation, interpretation). Round 5 was the clean round: no new critical

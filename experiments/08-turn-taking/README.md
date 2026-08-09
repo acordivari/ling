@@ -4,6 +4,24 @@
 the prediction it records was correct, and the strongest result was not the one
 being predicted.
 
+**Erratum, 2026-08-09.** The corpus line below states "3,839 codas". The
+deposit carries **3,840** data rows; the file has no trailing newline, so a
+`wc -l` count undercounts it by one. This experiment's own artifact records
+`g0.totalCodas = 3840`, and every statistic here was computed on 3,840 rows,
+so no result is affected — only the prose. The frozen text is left as written,
+per this project's practice of recording corrections rather than overwriting
+them.
+
+**Erratum, 2026-08-09 (2).** A five-persona review of the manuscript that
+draws on this experiment found the dual-tag artifact check below to be
+selectively reported. **Eight** deployments carry two tags and seven support a
+comparison, not the five tabulated, and the three described as "best-sampled" are ranks 1, 6 and 7 of 7
+by pair count. Two omitted deployments disconfirm (sw100: 0.385 vs 0.000,
+Fisher two-sided p = 0.018). The sentence "This rules out random attribution
+error" is **not supported** by the table as constructed. The overlap result
+itself survives correction — see the manuscript's revised §5.1 and
+`tools/exp08_corrections.mjs` for the complete seven-deployment table.
+
 **Headline: no turn-taking signal survives. Sperm whales overlap each other far
 more than chance — 39.0% of adjacent cross-speaker coda pairs overlap in time,
 against 18.4–25.6% in every surrogate, p = 0.0005 across all eight nulls.**
@@ -252,3 +270,25 @@ one specific and widely assumed model of what sperm whale exchanges are.
 python3 tools/fetch_corpus.py            # also fetches sperm-whale-dialogues.csv
 node    tools/exp08_turn_taking.mjs
 ```
+
+**Erratum, 2026-08-09 (3).** This experiment's headline — "no turn-taking
+signal survives … 39.0% of adjacent cross-speaker coda pairs overlap against
+18.4–25.6% in every surrogate" — is **withdrawn in three respects**, following
+two rounds of review of the manuscript that reports it.
+
+1. **The quoted surrogate range is wrong to include N1.** On a label-free
+   overlap statistic, N1 is an exact identity (0.2542 observed, 0.2542 null,
+   p = 1.0000): shuffling speaker labels cannot move a quantity that does not
+   use them. Its 25.6% therefore set the upper bound of a range it could not
+   test. The corrected comparison uses interval-preserving nulls only:
+   0.2542 against 0.1560 (rotation) and 0.1611 (±2 s jitter), p = 0.0005.
+2. **"No turn-taking signal" is not supported.** The switch rate is
+   confounded with the admissible-pair count, which every timestamp-moving
+   surrogate changes, and the latency statistic points in opposite directions
+   under label-shuffling and interval-preserving nulls. The corpus does not
+   adjudicate alternation in either direction.
+3. **The dual-tag artefact check does not rule out random attribution error**
+   (erratum 2 above).
+
+The overlap excess itself survives every correction applied. Frozen text is
+left as written; `tools/exp08_corrections.mjs` produces the corrected figures.
