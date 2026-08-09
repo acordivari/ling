@@ -1,6 +1,7 @@
 {
   "experiment": "09-rubato-ornamentation",
-  "preregistered": {
+  "postHoc": true,
+  "parameters": {
     "SEED": 909,
     "ITERATIONS": 2000,
     "GAPS": [

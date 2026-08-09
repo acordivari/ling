@@ -42,12 +42,18 @@ import { permutationTest } from "../explorer/js/rhythm.js";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CSV = join(HERE, "..", "data", "sperm-whale-dialogues.csv");
 const LABELS = join(HERE, "..", "data", "sharma_labels", "labels.json");
-const ART = join(HERE, "..", "experiments", "09-rubato-ornamentation", "artifacts");
+// Registered sweep. `GAPS=8 node ...` overrides it for the post-hoc arm at
+// Sharma et al.'s own 8 s sequence definition; overridden runs write to
+// artifacts-<gaps>/ so a post-hoc result can never overwrite a registered one.
+const GAPS = process.env.GAPS
+  ? process.env.GAPS.split(",").map(Number)
+  : [3, 5, 10, 15, 30];   // s of silence; the segmentation sweep
+const REGISTERED_SWEEP = !process.env.GAPS;
+const ART = join(HERE, "..", "experiments", "09-rubato-ornamentation", (REGISTERED_SWEEP ? "artifacts" : "artifacts-" + GAPS.join("-")));
 
 // --- pre-registered constants ----------------------------------------------
 const SEED = 909;
 const ITERATIONS = 2000;
-const GAPS = [3, 5, 10, 15, 30];   // s of silence; the segmentation sweep
 const ALPHA = 0.05;
 const MIN_LEVERAGE = 33.3;         // exp01's floor, carried through 04/07
 const MIN_RUN_S1 = 2;              // a run must have a final AND a non-final
@@ -504,7 +510,8 @@ rule();
 mkdirSync(ART, { recursive: true });
 writeFileSync(join(ART, "rubato_ornament.json"), JSON.stringify({
   experiment: "09-rubato-ornamentation",
-  preregistered: { SEED, ITERATIONS, GAPS, ALPHA, MIN_LEVERAGE, MIN_RUN_S1, MIN_FRAG_S2,
+  postHoc: !REGISTERED_SWEEP,
+  parameters: { SEED, ITERATIONS, GAPS, ALPHA, MIN_LEVERAGE, MIN_RUN_S1, MIN_FRAG_S2,
                    NC_REPEATS, NC_ITER },
   gates: {
     g1: { agreement: agree / all.length, residualClasses: [...residual],

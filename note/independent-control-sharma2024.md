@@ -22,8 +22,10 @@ ornamentation (an extra click marking sequence edges) — are properties of coda
 *sequences* rather than of codas. Sequence-level claims presuppose a model of
 the exchange itself, and the prevailing model — conversation-like alternation —
 has recently acquired published support in the form of next-coda
-predictability [3, 4]. Twenty-seven months and 60+ citations after
-publication, no formal independent evaluation of any of these claims exists.
+predictability [3, 4]. Twenty-seven months after publication we find no independent statistical
+evaluation of these claims in the indexed literature, and the PMC record
+carries no Matters Arising, Comment or correction; we state that as a search
+result rather than as a fact about what exists.
 We pre-registered and ran three tests on the authors' own public deposit.
 First, the exchange itself. Sharma et al. describe chorusing explicitly —
 their glossary defines an exchange as a period in which more than one whale
@@ -34,21 +36,22 @@ been done is to calibrate that description against surrogates. We find that
 produces**: on a label-free statistic that no relabelling can move — all
 overlapping adjacent pairs over all adjacent pairs — the corpus gives 25.4%
 against 15.6% under speaker rotation and 16.1% under ±2 s jitter
-(permutation floor p = 0.0005). **The alternation and latency statistics, by
-contrast, cannot be cleanly scored on this corpus**, and we report that as a
-limitation rather than a null: every surrogate that moves timestamps also
-changes how many pairs are admissible (930–972 against the observed 839), and
-the switch rate correlates with that count in the tight arms and not the wide
-ones (r = 0.40, 0.39, 0.24, 0.21, 0.14, −0.02, −0.11 from rotation through
-±90 s jitter). The direction of the latency effect depends entirely on which
-surrogate is used, and the two families disagree: against interval-preserving
-nulls the observed switch gap is *longer* than chance (z = +7.4 to +13.0),
-while against a label shuffle it is shorter — but a label shuffle cannot test
-this, because its null median (4.085 s) is by construction the median of all
-admissible gaps (4.088 s), so that comparison reduces to the tautology that
-speaker changes occur at short gaps. The defensible conclusion is narrower
-than "no turn-taking": overlap is real and large, and the direction of any
-latency effect is not resolved by this design. Second and third, the two
+(permutation floor p = 0.0005). **Turn-taking itself, scored on the authors' own
+definition, is far below chance.** Sharma et al.'s glossary defines it as
+codas beginning "within two seconds, but after the termination" of the
+previous one. Scored label-free — turn-taking pairs over all adjacent pairs,
+a ratio whose denominator moves less than 0.5% across surrogates — the rate is
+**0.1529** against 0.26–0.33 under rotation, ±2 s jitter, and a validated
+permutation of each whale's own inter-coda intervals (z = −7.4 to −13.9,
+p = 0.0005; 12 of 13 deployments below their own null, sign test p = 0.0034). This is not the overlap result restated: adding
+overlapping pairs back in leaves the combined near-simultaneous mass *also*
+below chance (0.4071 against 0.4447–0.4898). Whales on this corpus either
+overlap or wait appreciably longer than independence predicts, and the
+intermediate band is depleted at both ends. Two statistics we registered — a
+switch rate and a median switch gap over admissible pairs — turn out not to be
+scoreable, because every surrogate that moves timestamps changes how many
+pairs are admissible, and admissibility is the complement of overlap; we
+report that as a design limitation rather than as a null. Second and third, the two
 sequence-level alphabet dimensions, using the authors' own per-coda rhythm
 classifications and ornamentation flags (alignment validated at 95.65% with
 all mismatches confined to one residual class), under two controls the
@@ -99,9 +102,12 @@ literature [2]. The novel claims are the two *context-sensitive* dimensions:
 
 These claims matter beyond cetology: they are the empirical basis for the
 "phonetic alphabet" framing that has organised subsequent machine-learning
-work on whale vocalisation. Yet as of August 2026 the PMC record shows no
-Matters Arising, no Comment, and no correction, and we find no published
-independent statistical evaluation.
+work on whale vocalisation. As of August 2026 the PMC record shows no Matters Arising, Comment or
+correction. We note that the journal's Matters Arising window — 18 months
+from publication — closed in about November 2025, so the absence of a formal
+comment is partly a function of that deadline rather than of consensus. This
+paper is therefore offered as a standalone re-analysis rather than as a
+comment on the original.
 
 Both sequence-level dimensions rest on a model of the exchange. Sharma et
 al. are explicit that they do not assume alternation: their glossary defines
@@ -234,6 +240,13 @@ is co-activity, not contingency. Pre-registered prediction: the switch rate
 is null under N2; no strong prediction for the gap. What would falsify it: a
 switch rate surviving N2 and N3 at small windows.
 
+**Scope of the exchange universe.** S0 is scored only on recordings carrying
+exactly two speaker indices and at least 6 codas — 65 of 219 recordings,
+1,192 of 3,083 post-G0 codas. Exchanges among three or more whales are outside
+this analysis entirely, and nothing here generalises to them. Sharma et al.'s
+chorus definition ("more than a single whale") is broader than the dyads
+tested here.
+
 **Sequences.** The machine-readable deposit carries no sequence definition,
 though the paper's glossary fixes one at 8 s (§1). We define a sequence
 as consecutive codas by the same speaker within one recording, separated by
@@ -297,11 +310,26 @@ the anatomy-neutral rate — all overlapping adjacent pairs over all adjacent
 pairs — on which N1 is an exact identity (0.2542 observed, 0.2542 null,
 p = 1.0000) and must not be quoted as a comparator.
 
-**Overlap is large and survives every surrogate that can test it.** On the
-anatomy-neutral statistic the corpus gives **0.2542** (286/1,125) against
-**0.1560** under speaker rotation and **0.1611** under ±2 s jitter, falling to
-0.0937 at ±90 s — p = 0.0005 at the permutation floor in every family except
-N1, which cannot score it. This is the paper's one robust exchange-level
+**These two quantities are one quantity.** Every adjacent pair either overlaps
+or is admissible, so the anatomy-neutral overlap rate is exactly
+1 − (admissible / all adjacent): 1 − 839/1,125 = 0.2542 observed, and
+1 − 944.6/1,119.1 = 0.1560 under rotation. The surrogates' larger admissible
+sets and the corpus's overlap excess are the same measurement seen from two
+sides. We therefore report overlap as the finding, and treat the switch rate
+as a statistic conditioned on the complement of that finding — which is why
+it is selection-biased rather than null.
+
+**Overlap is large and survives every surrogate that can test it.** We report
+it two ways, because they serve different readers. Scored as the literature
+does — the share of adjacent *cross-speaker* pairs that overlap — the corpus
+gives **39.0%**, which is the figure comparable to published values. Scored
+label-free, as all overlapping adjacent pairs over all adjacent pairs, it
+gives **0.2542** (286/1,125) against **0.1560** under speaker rotation and
+**0.1611** under ±2 s jitter, falling to 0.0937 at ±90 s — p = 0.0005 at the
+permutation floor in every family except N1, which cannot score it. The
+label-free version is the one to test against surrogates, since no relabelling
+can move it; the cross-speaker version is the one to compare with other
+studies. This is the paper's one robust exchange-level
 result, and it does not depend on speaker attribution being correct.
 
 **The alternation and latency statistics cannot be scored on this corpus, and
@@ -316,6 +344,49 @@ pre-registered reading of "z ≈ 0 at small jitter" as co-activity is therefore
 Detection floors make the same point from the other side — the smallest
 switch-rate excess any arm could have resolved at α = 0.05 is +2.0 to
 +2.7 percentage points, so nothing subtler than that was ever in range.
+
+**What *is* scoreable is the response window, and it is the section's second
+result.** The registered statistics failed because we operationalised
+alternation ourselves. Sharma et al. did not leave that open: their glossary
+defines turn-taking as next-in-sequence codas *"whose onset occurred within
+two seconds, but after the termination, of the initial coda"* — a convention
+they take from Schulz et al. [6], the prior study of Caribbean coda exchanges
+that established the 2 s adjacency criterion. Scored on their
+definition (post-hoc; `tools/exp08_response_window.mjs`), turn-taking in this
+corpus is **far below chance**:
+
+| statistic | observed | N2 rotate | N3 ±2 s | N4 interval-permutation |
+|---|---|---|---|---|
+| **label-free turn-taking rate** | **0.1529** (172/1,125) | 0.3323 (z −9.8) | 0.3288 (z −13.9) | 0.2587 (z −7.4) |
+| **near-simultaneous mass** (overlap **or** response) | **0.4071** (458/1,125) | 0.4883 (z −7.3) | 0.4898 (z −11.7) | 0.4447 (z −4.5) |
+| *rate among admissible switches (see caveat)* | *0.3415* (153/448) | *0.5716* | *0.5873* | *0.5011* |
+
+**The first two rows are the result; the third is reported but not relied on.**
+Both headline rows divide by the count of *all* adjacent pairs, which is
+near-invariant across surrogates — 1,125 observed against 1,119.1 ± 0.4
+(rotation), 1,127.0 ± 0.0 (±2 s) and 1,126.9 ± 0.2 (±5 s), a shift of under
+0.5%. The third row divides by the admissible *switch* count, and that
+denominator is not stable: 448 observed against 610.7 ± 17.8 under rotation
+and 508.5 ± 14.3 under ±2 s jitter, because a surrogate that destroys overlap
+manufactures admissible switches. It therefore carries exactly the
+selection-bias defect that makes the registered switch rate unscoreable
+(above), and we report it only for continuity with that statistic.
+
+p = 0.0005 at the permutation floor in every arm. N4 permutes each whale's own
+inter-coda intervals, preserving its interval multiset while destroying
+cross-whale alignment; it is **validated** by reproducing the observed
+same-speaker median admissible gap (4.42 s observed, 4.38 s null). N1 cannot
+score the label-free rows — relabelling leaves them invariant to machine
+precision — and is shown only for completeness. Twelve of thirteen deployments
+fall below their own ±2 s null (sign test p = 0.0034).
+
+The third row matters most: **this is not the overlap result restated.** If it
+were, adding overlapping pairs back in would erase the depletion. It does not
+— the combined near-simultaneous mass is *also* below chance. On this corpus
+whales either overlap, or wait appreciably longer than independence predicts;
+the intermediate response band that Sharma et al.'s own definition picks out
+is depleted at both ends. That is a different and more specific statement than
+either "they take turns" or "they do not", and it is the one the data support.
 
 **The median switch gap is not resolved, and we make no claim from it.** An
 earlier draft discarded it because "surrogates admit 930–972 pairs against
@@ -467,9 +538,14 @@ predictable: Assayag et al. [3] from up to ten preceding codas of the
 partner whale, and a sequence model of the annotation corpus analysed here
 [4], whose next-coda perplexity rises 22.7% when input order is shuffled.
 We have since computed Assayag et al.'s Figure-3 relation in kind on the
-public deposit (experiment 12, pre-registered and committed before the run).
-It is present: Spearman ρ(CI, CB) = 0.296 on 400 non-overlapping consecutive
-pairs, Fisher Z = 6.08, p < 1e-9. But it is **mostly arithmetic**. Their two
+public deposit (experiment 12, registered and committed at `e4b821d` before
+the run). It is present: Spearman ρ(CI, CB) = 0.296 on 400 non-overlapping
+consecutive pairs, Fisher Z = 6.08, p < 1e-9. **The registered gate then
+failed** — ρ does not exceed its label-shuffle comparator (0.377, p = 0.97) —
+so by our own registration the verdict is "not reproduced in the public
+slice", and the registered instrument for the algebraic-bound prediction
+turned out to be a suppressor. The bound was therefore quantified
+**post-hoc**. Their two
 quantities are algebraically coupled: with the first whale's coda beginning
 at *t* and lasting *d*, and its own next coda at *t′*, the coda break is
 CB = *t_B* − (*t* + *d*) while the coda interval is CI = *t′* − *t*, and
@@ -477,8 +553,12 @@ because the pair is consecutive, *t_B* < *t′*. Hence **CB < CI − *d***: the
 coda break is bounded above by the coda interval minus the first coda's
 duration, so the two must correlate whatever the whales do. Breaking the
 CI–CB link while preserving both marginals and that bound yields ρ = 0.248
-± 0.050 — **84% of the observed correlation**, with the excess under one
-standard deviation. This is a structural observation a reader can check with
+± 0.050 — 84% of the observed correlation, with the excess under one standard
+deviation (one-sided p = 0.17). By this project's own rule that a
+non-detection at low power is not written as absence, we do not claim the
+association is "mostly arithmetic"; we report the bound as a post-hoc
+structural observation. We also record that degrading the real speaker labels
+*raises* ρ monotonically (0.296 → 0.372 at 50% flipped). This is a structural observation a reader can check with
 a pencil; it does not touch their corpus, their models, or their conclusion,
 and their sample is roughly four times ours with focal attribution we do not
 have. What §5.1 adds is the missing surrogate discipline for
@@ -589,7 +669,17 @@ node tools/exp08_turn_taking.mjs        # §5.1
 node tools/exp09_rubato_ornament.mjs    # §5.2–5.3 (registered arms)
 node tools/exp09_posthoc.mjs            # §5.2–5.3 (post-hoc arms, flagged)
 node tools/exp10_rubato_provenance.mjs  # §6 rubato-c row
+node tools/exp08_corrections.mjs        # §5.1 dual-tag table, self-overlaps,
+                                        #      anatomy-neutral rate, floors
+node tools/exp08_response_window.mjs    # §5.1 response window (post-hoc)
+node tools/exp12_coda_break.mjs         # §6.1 registered arm
+node tools/exp12_controls.mjs           # §6.1 link-broken null (post-hoc)
+GAPS=8 node tools/exp09_rubato_ornament.mjs   # §5.2 8 s arm (post-hoc)
 ```
+
+Four of these post-date the pre-registrations they revise and are labelled
+post-hoc wherever their results appear. The 8 s arm requires the `GAPS`
+override; without it the tool runs the registered sweep only.
 
 The label fetcher needs NumPy (the class centroids are pickled arrays) and so
 runs under the project virtualenv; the corpus fetcher is standard library only.
@@ -611,6 +701,9 @@ relations between coda sequences of Dominica sperm whale pairs.
 finding structure and information in sperm whale vocalizations and behavior
 with machine learning. *NeurIPS 2025 Workshop on AI for Animal
 Communication* (2025); bioRxiv 10.1101/2024.10.31.621071.
+[6] Schulz, T. M., Whitehead, H., Gero, S. & Rendell, L. Overlapping and
+matching of codas in vocal interactions between sperm whales: insights into
+communication function. *Anim. Behav.* 76, 1977–1988 (2008).
 [5] Gubnitsky, G., Mevorach, Y., Gero, S., Gruber, D. F. & Diamant, R.
 Automatic detection and annotation of eastern Caribbean sperm whale codas.
 *Sci. Rep.* 15, 12790 (2025). doi:10.1038/s41598-025-97009-z

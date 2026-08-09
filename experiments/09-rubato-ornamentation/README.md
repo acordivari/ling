@@ -472,3 +472,29 @@ byte-for-byte.
 Use the venv interpreter for the label fetch — `mean_codas.p` is a numpy pickle
 and the system `python3` here is the x86_64 build with no numpy (INSTALL.md, the
 Rosetta trap). The tool now says so instead of raising `ModuleNotFoundError`.
+
+**Erratum, 2026-08-09.** Two rounds of review of the manuscript that reports
+this experiment produced one correction and one addition here.
+
+1. **The registered sweep omitted the authors' own cut.** Sharma et al.'s
+   glossary defines a single-whale call sequence at **8 s**; our sweep was
+   {3, 5, 10, 15, 30}. An 8 s arm was added **post-hoc**: Δ = 0.0241, naive
+   p = 0.028, class-stratified p = 0.173. It writes to `artifacts-8/` and
+   self-labels `postHoc: true`; `GAPS=8 node tools/exp09_rubato_ornament.mjs`
+   reproduces it. Note the glossary's "within 8 seconds" reads naturally as
+   onset-to-onset while this experiment's GAP is offset-to-onset silence, so
+   the matching cut in our convention may be nearer 7 s. That is an untested
+   assumption.
+2. **Four of the six cuts are bounds, not non-detections.** Detection floors
+   (stratified null mean + 1.96·sd) are 0.0327 (3 s), 0.0227 (5 s), 0.0275
+   (8 s), 0.0299 (10 s), 0.0333 (15 s), 0.0260 (30 s). The observed Δ falls
+   below its own floor at 3, 5, 8 and 30 s. Only 10 s and 15 s clear, and both
+   narrowly. The cut-dependence reading in the Result below therefore
+   overstates what the sweep establishes: it shows the effect is resolvable at
+   two cuts and unresolvable at four, not present at two and absent at four.
+   Leverage — reported here as passing `MIN_LEVERAGE` — is a shuffle-mass
+   exchangeability gate and is **not** a power measure; the manuscript
+   previously misread it as one.
+
+Frozen text is left as written.
+
