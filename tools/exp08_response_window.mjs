@@ -123,20 +123,29 @@ function classify(seq) {
 }
 function stats(recSet) {
   let admSw = 0, respSw = 0, adjAll = 0, respAll = 0, ovAll = 0;
+  let sameAdm = 0, sameResp = 0;
   const sameGaps = [];
   for (const rs of recSet) for (const p of classify(asSeq(rs))) {
     adjAll++;
     if (p.overlap) ovAll++;
     if (p.response) respAll++;
     if (p.switched) { if (p.admissible) { admSw++; if (p.response) respSw++; } }
-    else if (p.admissible) sameGaps.push(p.gap);
+    else if (p.admissible) { sameGaps.push(p.gap); sameAdm++; if (p.response) sameResp++; }
   }
   return {
-    R1: admSw ? respSw / admSw : NaN,             // among admissible switches
-    R2: adjAll ? respAll / adjAll : NaN,          // label-free
+    // R2 is the headline: the glossary's turn-taking entry OPENS with "an
+    // exchange of codas involving alternating coda production", so the
+    // numerator must be cross-speaker. The denominator stays all adjacent
+    // pairs, which is the surrogate-stable one.
+    R2: adjAll ? respSw / adjAll : NaN,            // cross-speaker responses / all pairs
+    R2any: adjAll ? respAll / adjAll : NaN,        // speaker-agnostic (support only)
+    R1: admSw ? respSw / admSw : NaN,              // unstable denominator; demoted
     R3: adjAll ? (ovAll + respAll) / adjAll : NaN, // near-simultaneous mass
     admSw, respSw, adjAll, respAll, ovAll,
     sameMedian: median(sameGaps),
+    // matched N4 validation: same-speaker admissible pairs inside the SAME 2 s
+    // post-offset window. A median is insensitive to bin mass; this is not.
+    sameInWindow: sameAdm ? sameResp / sameAdm : NaN,
   };
 }
 
@@ -158,7 +167,12 @@ function surrogate(rs, rng, mode, W) {
     // N4: permute B's OWN inter-coda intervals and rebuild from its first onset.
     // Preserves B's interval multiset exactly; destroys alignment with A.
     const sorted = [...B].sort((a, b) => a.ts - b.ts);
-    if (sorted.length < 3) return null;
+    // A recording with fewer than 3 codas from B has no interval to permute.
+    // Returning null here dropped it from the surrogate ENTIRELY, shifting N4's
+    // adjacent-pair count 1,125 -> 1,096 while the paper claimed < 0.5%
+    // stability. Pass it through unchanged instead: nothing to permute is not
+    // the same as nothing to score.
+    if (sorted.length < 3) { Bs = sorted; return Object.assign([...A, ...Bs].sort((a, b) => a.ts - b.ts), { rec: rs.rec, dep: rs[0].deployment }); }
     const iv = [];
     for (let i = 1; i < sorted.length; i++) iv.push(sorted[i].ts - sorted[i - 1].ts);
     for (let i = iv.length - 1; i > 0; i--) { const j = (rng() * (i + 1)) | 0; const t = iv[i]; iv[i] = iv[j]; iv[j] = t; }
@@ -183,7 +197,7 @@ console.log(`corpus        ${recs.length} two-speaker recordings after G0, ` +
             `${obs.adjAll} adjacent pairs\n`);
 console.log(`observed  R1 turn-taking rate among admissible switches  ` +
             `${fmt(obs.R1)}  (${obs.respSw}/${obs.admSw})`);
-console.log(`          R2 label-free turn-taking rate                 ` +
+console.log(`          R2 cross-speaker response rate / all pairs     ` +
             `${fmt(obs.R2)}  (${obs.respAll}/${obs.adjAll})`);
 console.log(`          R3 near-simultaneous mass (overlap OR response) ` +
             `${fmt(obs.R3)}  (${obs.ovAll + obs.respAll}/${obs.adjAll})`);
@@ -201,7 +215,7 @@ console.log(`${"null".padEnd(13)} ${"R1".padStart(8)} ${"z".padStart(8)} ${"p".p
 console.log("-".repeat(94));
 for (const nul of NULLS) {
   const rng = makeRng(SEED);
-  const r1 = [], r2 = [], r3 = [], sm = [];
+  const r1 = [], r2 = [], r3 = [], sm = [], siw = [], aa = [];
   for (let it = 0; it < ITERATIONS; it++) {
     const sur = [];
     for (const rs of recs) {
@@ -209,7 +223,8 @@ for (const nul of NULLS) {
       if (s) sur.push(s);
     }
     const st = stats(sur);
-    if (Number.isFinite(st.R1)) { r1.push(st.R1); r2.push(st.R2); r3.push(st.R3); sm.push(st.sameMedian); }
+    if (Number.isFinite(st.R1)) { r1.push(st.R1); r2.push(st.R2); r3.push(st.R3); sm.push(st.sameMedian);
+      siw.push(st.sameInWindow); aa.push(st.adjAll); }
   }
   // A label-free statistic is exactly invariant under N1, so its null variance
   // is floating-point noise (~1e-15) from summing 2,000 identical values.
@@ -220,7 +235,7 @@ for (const nul of NULLS) {
   const p = (arr, o) => (arr.filter((v) => v <= o).length + 1) / (arr.length + 1);
   const row = { id: nul.id, r1: mean(r1), z1: z(r1, obs.R1), p1: p(r1, obs.R1),
                 r2: mean(r2), z2: z(r2, obs.R2), r3: mean(r3), z3: z(r3, obs.R3),
-                sameMedian: mean(sm) };
+                sameMedian: mean(sm), sameInWindow: mean(siw), adjAll: mean(aa) };
   results.push(row);
   console.log(`${nul.id.padEnd(13)} ${fmt(row.r1).padStart(8)} ${fmt(row.z1, 2).padStart(8)} ` +
               `${fmt(row.p1).padStart(8)}   ${fmt(row.r2).padStart(8)} ` +
@@ -239,7 +254,17 @@ console.log();
 console.log(`N4 VALIDATION: it must leave same-speaker structure alone. Observed same-speaker`);
 console.log(`median admissible gap ${fmt(obs.sameMedian, 3)} s vs N4 ${fmt(n4.sameMedian, 3)} s — ` +
             `the null reproduces it, so N4 perturbs only cross-whale alignment.`);
-console.log(`N1 CANNOT SCORE R2 or R3: relabelling does not move a label-free quantity.`);
+console.log(`N1 CANNOT SCORE R3 (label-free); it inflates R2 because relabelling`);
+console.log(`converts same-speaker responses into cross-speaker ones.`);
+console.log();
+console.log(`MATCHED N4 VALIDATION — same-speaker admissible pairs inside the SAME 2 s`);
+console.log(`window (a median is insensitive to bin mass; this is not):`);
+for (const r of results) {
+  if (Number.isFinite(r.sameInWindow)) {
+    console.log(`  ${r.id.padEnd(13)} ${fmt(r.sameInWindow, 4)}   ` +
+                `${((r.sameInWindow / obs.sameInWindow - 1) * 100).toFixed(0).padStart(5)}% vs observed ${fmt(obs.sameInWindow, 4)}`);
+  }
+}
 
 // --- per-deployment robustness ---------------------------------------------
 rule("-");
@@ -250,20 +275,20 @@ let below = 0, counted = 0;
 for (const dep of deps) {
   const sub = recs.filter((rs) => rs[0].deployment === dep);
   const o = stats(sub);
-  if (!Number.isFinite(o.R1) || o.admSw < 5) continue;
+  if (!Number.isFinite(o.R2) || o.adjAll < 20) continue;
   const rng = makeRng(SEED);
   const nn = [];
   for (let it = 0; it < 500; it++) {
     const sur = [];
     for (const rs of sub) { const s = surrogate(rs, rng, "jitter", 2); if (s) sur.push(s); }
     const st = stats(sur);
-    if (Number.isFinite(st.R1)) nn.push(st.R1);
+    if (Number.isFinite(st.R2)) nn.push(st.R2);
   }
   if (!nn.length) continue;
   counted++;
-  const lower = o.R1 < mean(nn);
+  const lower = o.R2 < mean(nn);   // scored on the headline statistic, not the demoted one
   if (lower) below++;
-  console.log(`  ${dep}  n=${String(o.admSw).padStart(3)}  observed ${fmt(o.R1, 3)}  ` +
+  console.log(`  ${dep}  pairs=${String(o.adjAll).padStart(4)}  observed ${fmt(o.R2, 3)}  ` +
               `null ${fmt(mean(nn), 3)}  ${lower ? "below" : "ABOVE"}`);
 }
 // exact two-sided sign test

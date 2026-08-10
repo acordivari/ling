@@ -39,13 +39,19 @@ against 15.6% under speaker rotation and 16.1% under ±2 s jitter
 (permutation floor p = 0.0005). **Turn-taking itself, scored on the authors' own
 definition, is far below chance.** Sharma et al.'s glossary defines it as
 codas beginning "within two seconds, but after the termination" of the
-previous one. Scored label-free — turn-taking pairs over all adjacent pairs,
-a ratio whose denominator moves less than 0.5% across surrogates — the rate is
-**0.1529** against 0.26–0.33 under rotation, ±2 s jitter, and a validated
-permutation of each whale's own inter-coda intervals (z = −7.4 to −13.9,
-p = 0.0005; 12 of 13 deployments below their own null, sign test p = 0.0034). This is not the overlap result restated: adding
+previous one, and requires the pair to be cross-speaker. Scored over all
+adjacent pairs — a denominator that moves under 0.5% across surrogates — the
+rate is **0.1360** (153/1,125) against **0.2337** under a permutation of each
+whale's own inter-coda intervals, the best-behaved null available
+(z = −6.97, p = 0.0005); rotation and jitter give larger z values but inflate
+same-speaker within-window mass by 40% and 238% respectively and are read as
+upper bounds. Eleven of twelve deployments fall below their own null (sign
+test p = 0.0063). This is not the overlap result restated: adding
 overlapping pairs back in leaves the combined near-simultaneous mass *also*
-below chance (0.4071 against 0.4447–0.4898). Whales on this corpus either
+below chance (0.4071 against 0.4395 under the same null, z = −3.99). Both
+results in this section assume the animals were within roughly 750 m on
+average: the deposit records arrival times, and a constant propagation delay
+of ±1 s would carry both to their nulls. Whales on this corpus either
 overlap or wait appreciably longer than independence predicts, and the
 intermediate band is depleted at both ends. Two statistics we registered — a
 switch rate and a median switch gap over admissible pairs — turn out not to be
@@ -347,46 +353,65 @@ switch-rate excess any arm could have resolved at α = 0.05 is +2.0 to
 
 **What *is* scoreable is the response window, and it is the section's second
 result.** The registered statistics failed because we operationalised
-alternation ourselves. Sharma et al. did not leave that open: their glossary
-defines turn-taking as next-in-sequence codas *"whose onset occurred within
-two seconds, but after the termination, of the initial coda"* — a convention
-they take from Schulz et al. [6], the prior study of Caribbean coda exchanges
-that established the 2 s adjacency criterion. Scored on their
-definition (post-hoc; `tools/exp08_response_window.mjs`), turn-taking in this
-corpus is **far below chance**:
+alternation ourselves. Sharma et al. did not leave that open. Their glossary
+entry for turn-taking reads in full: *"An exchange of codas involving
+alternating coda production, also called 'adjacent' codas … next-in-sequence
+codas whose onset occurred within two seconds, but after the termination, of
+the initial coda."* Both clauses bind — the pair must be cross-speaker **and**
+inside the 2 s post-offset window. (An earlier version of this section scored
+the window without the alternation clause; 19 of its 172 numerator pairs were
+one whale following itself.)
 
-| statistic | observed | N2 rotate | N3 ±2 s | N4 interval-permutation |
+Scored that way (post-hoc; `tools/exp08_response_window.mjs`), turn-taking in
+this corpus is **far below chance**:
+
+| statistic | observed | N4 interval-permutation | N2 rotate | N3 ±2 s |
 |---|---|---|---|---|
-| **label-free turn-taking rate** | **0.1529** (172/1,125) | 0.3323 (z −9.8) | 0.3288 (z −13.9) | 0.2587 (z −7.4) |
-| **near-simultaneous mass** (overlap **or** response) | **0.4071** (458/1,125) | 0.4883 (z −7.3) | 0.4898 (z −11.7) | 0.4447 (z −4.5) |
-| *rate among admissible switches (see caveat)* | *0.3415* (153/448) | *0.5716* | *0.5873* | *0.5011* |
+| **turn-taking rate** (cross-speaker responses / all adjacent pairs) | **0.1360** (153/1,125) | 0.2337 (**z −6.97**) | 0.3121 (z −9.56) | *0.2650 (z −10.71)* |
+| **near-simultaneous mass** (overlap **or** response) | **0.4071** (458/1,125) | 0.4395 (**z −3.99**) | 0.4883 (z −7.26) | *0.4898 (z −11.71)* |
+| *rate among admissible switches (unstable denominator)* | *0.3415* (153/448) | *0.4983* | *0.5716* | *0.5873* |
 
-**The first two rows are the result; the third is reported but not relied on.**
-Both headline rows divide by the count of *all* adjacent pairs, which is
-near-invariant across surrogates — 1,125 observed against 1,119.1 ± 0.4
-(rotation), 1,127.0 ± 0.0 (±2 s) and 1,126.9 ± 0.2 (±5 s), a shift of under
-0.5%. The third row divides by the admissible *switch* count, and that
-denominator is not stable: 448 observed against 610.7 ± 17.8 under rotation
-and 508.5 ± 14.3 under ±2 s jitter, because a surrogate that destroys overlap
-manufactures admissible switches. It therefore carries exactly the
-selection-bias defect that makes the registered switch rate unscoreable
-(above), and we report it only for continuity with that statistic.
+p = 0.0005 at the permutation floor in every arm shown. **We read N4 as the
+result and treat the jitter arms as upper bounds**, for a reason worth stating:
+a surrogate must leave same-speaker structure alone, and on the criterion
+matched to what is scored — the share of same-speaker admissible pairs falling
+inside the same 2 s window — N4 inflates the observed 0.0486 by 22%, while
+±2 s jitter inflates it by **238%** and rotation by 40%. Independent per-coda
+displacement destroys each whale's own spacing, so the larger z values those
+arms produce are partly self-inflicted. An earlier draft validated N4 by
+reproducing the observed same-speaker *median* gap (4.42 s vs 4.42 s); that
+test is non-discriminative — ±20 s jitter passes it as well — because a median
+is insensitive to bin mass, which is exactly what this statistic measures.
 
-p = 0.0005 at the permutation floor in every arm. N4 permutes each whale's own
-inter-coda intervals, preserving its interval multiset while destroying
-cross-whale alignment; it is **validated** by reproducing the observed
-same-speaker median admissible gap (4.42 s observed, 4.38 s null). N1 cannot
-score the label-free rows — relabelling leaves them invariant to machine
-precision — and is shown only for completeness. Twelve of thirteen deployments
-fall below their own ±2 s null (sign test p = 0.0034).
+Denominators are stable across the arms scored: all adjacent pairs number
+1,125 observed against 1,119.1 ± 0.4 (rotation), 1,127.0 ± 0.0 (±2 s) and
+1,127.0 ± 0.1 (N4, after correcting a branch that had silently dropped five
+short recordings from every draw and given 1,096.0). The third row's
+denominator is *not* stable — admissible switches run 448 observed against
+610.7 ± 17.8 under rotation — so it carries the same selection bias as the
+registered switch rate and is reported only for continuity.
 
-The third row matters most: **this is not the overlap result restated.** If it
-were, adding overlapping pairs back in would erase the depletion. It does not
-— the combined near-simultaneous mass is *also* below chance. On this corpus
-whales either overlap, or wait appreciably longer than independence predicts;
-the intermediate response band that Sharma et al.'s own definition picks out
-is depleted at both ends. That is a different and more specific statement than
-either "they take turns" or "they do not", and it is the one the data support.
+Eleven of twelve deployments with at least 20 adjacent pairs fall below their
+own ±2 s null (sign test p = 0.0063); the dissenter is sw114 at 33 pairs.
+
+The second row matters most: **this is not the overlap result restated.** If
+it were, adding overlapping pairs back in would erase the depletion. It does
+not — the combined near-simultaneous mass is *also* below chance. On this
+corpus whales either overlap, or wait appreciably longer than independence
+predicts; the band that Sharma et al.'s own definition picks out is depleted
+at both ends.
+
+**A limitation that binds both results in this section.** `TsTo` records
+*arrival* time, not emission time, and the two whales are at different ranges
+from the recorder. Sharma et al.'s main text describes no propagation
+correction (we did not examine their Supplementary Information). Injecting a
+constant per-recording delay τ on the non-focal whale leaves both results
+intact at τ = ±0.25 s and attenuated but far from null at ±0.5 s; at
+τ = ±1.0 s — about 1.5 km of separation — the response-band depletion and the
+overlap excess reach their nulls simultaneously. No surrogate can detect this,
+because every surrogate is applied after the delay is already in the data.
+Both results therefore require the animals to have been within roughly 750 m
+of each other on average, which the public deposit cannot establish.
 
 **The median switch gap is not resolved, and we make no claim from it.** An
 earlier draft discarded it because "surrogates admit 930–972 pairs against

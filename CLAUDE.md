@@ -119,3 +119,36 @@ ffmpeg from conda-forge. Weights extract to `vampnet/models/`.
   FAD ordering after the fact.
 - Log the checkpoint used for every generation. Non-obvious source of
   irreproducibility here.
+- **Before a ratio goes in a table, check that its denominator is stable under
+  the nulls it will be compared against.** Report the denominator's own
+  observed-vs-null spread beside the ratio. This rule exists because the same
+  defect was shipped four times in one week: a statistic whose denominator the
+  surrogates silently change is measuring the surrogate, not the signal. In
+  experiment 08 the admissible-pair count moved 839 → 930–972 and the
+  admissible-*switch* count 448 → 610, while all-adjacent-pairs moved 1,125 →
+  1,119–1,127 (< 0.5%); only ratios built on the last of those were scoreable.
+- **Leverage is not power.** Harmonic-mass leverage and `MIN_LEVERAGE` are
+  exchangeability gates. A non-detection needs its own detection floor —
+  compute it (null mean + 1.96·sd, or an injection curve) and report it beside
+  the null. A non-detection below its floor is a bound and must be written as
+  one, including when it is the predicted outcome.
+- **A statistic that will carry a headline gets its own review pass before it
+  enters the manuscript, at the same standard as a registered arm.** Post-hoc
+  is not a licence to skip review; it is the reason to require it. Measured
+  across three review rounds: already-reviewed manuscript text converged
+  31 → 8 → 4 blockers, while newly added unreviewed material arrived at
+  round-one defect density every single time (§5.1's response window: ~30
+  lines, 10 blockers, three of them defects this file already names).
+- **When a definition is borrowed from another paper, quote the whole entry.**
+  Scoring "turn-taking" from the second clause of Sharma et al.'s glossary
+  while dropping the first — "an exchange of codas involving *alternating*
+  coda production" — put 19 same-whale pairs into the numerator of a statistic
+  claimed to be theirs.
+- **Validate a null on the dimension the statistic actually uses.** Matching a
+  median proved nothing about a null used to score mass in a 2 s bin: a ±20 s
+  jitter passed that check better than the null it was meant to license.
+- **Read a null's mechanism before keying a gate to it.** A gate keyed to a
+  surrogate that inflates the statistic tests nothing. Check what each null
+  destroys *and* what it manufactures — every family in experiment 08 creates
+  anatomically impossible self-overlaps, and the label shuffle leaves
+  label-free quantities exactly invariant.
