@@ -31,8 +31,12 @@
  *
  * Null ladder inherited from exp08_turn_taking.mjs, plus an interval-
  * permutation null (N4) that preserves each whale's own inter-coda interval
- * multiset while destroying cross-whale alignment. N4 is VALIDATED by
- * reproducing the observed same-speaker median gap.
+ * multiset while destroying cross-whale alignment. N4 is validated on the
+ * dimension the statistic USES — the share of same-speaker admissible pairs
+ * inside the same 2 s window (observed 0.0486, N4 +22%, rotation +40%, jitter
+ * +238%). An earlier version validated it by reproducing the same-speaker
+ * median gap; that check is non-discriminative (a +/-20 s jitter passes it)
+ * because a median is insensitive to bin mass, which is what is scored.
  *
  * Deterministic given SEED.
  */
@@ -198,7 +202,7 @@ console.log(`corpus        ${recs.length} two-speaker recordings after G0, ` +
 console.log(`observed  R1 turn-taking rate among admissible switches  ` +
             `${fmt(obs.R1)}  (${obs.respSw}/${obs.admSw})`);
 console.log(`          R2 cross-speaker response rate / all pairs     ` +
-            `${fmt(obs.R2)}  (${obs.respAll}/${obs.adjAll})`);
+            `${fmt(obs.R2)}  (${obs.respSw}/${obs.adjAll})`);
 console.log(`          R3 near-simultaneous mass (overlap OR response) ` +
             `${fmt(obs.R3)}  (${obs.ovAll + obs.respAll}/${obs.adjAll})`);
 

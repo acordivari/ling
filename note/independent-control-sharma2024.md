@@ -46,7 +46,12 @@ whale's own inter-coda intervals, the best-behaved null available
 (z = −6.97, p = 0.0005); rotation and jitter give larger z values but inflate
 same-speaker within-window mass by 40% and 238% respectively and are read as
 upper bounds. Eleven of twelve deployments fall below their own null (sign
-test p = 0.0063). This is not the overlap result restated: adding
+test p = 0.0063). Two calibration controls support the reading: on a corpus
+built to have zero cross-whale contingency the interval-permutation null
+returns z = −0.19 ± 1.01 while rotation and jitter return −4.43 and −2.97, so
+only the former is unbiased; and injecting genuine responders moves z
+monotonically from −7.04 to +12.75, so the statistic detects them when they
+are there. This is not the overlap result restated: adding
 overlapping pairs back in leaves the combined near-simultaneous mass *also*
 below chance (0.4071 against 0.4395 under the same null, z = −3.99). Both
 results in this section assume the animals were within roughly 750 m on
@@ -339,14 +344,23 @@ studies. This is the paper's one robust exchange-level
 result, and it does not depend on speaker attribution being correct.
 
 **The alternation and latency statistics cannot be scored on this corpus, and
-we report that rather than a null.** Every timestamp-moving surrogate changes
-the admissible set (930–972 pairs against the observed 839), and the switch
-rate is correlated with that count across draws (r = 0.14–0.40). Regressing
-each null rate on its own pair count and evaluating at the observed 839
-moves the ±2 s null from 0.5378 to 0.4835 — below the observed 0.5340 —
-and reverses the comparison in six of seven timestamp-moving arms. The
-pre-registered reading of "z ≈ 0 at small jitter" as co-activity is therefore
-**withdrawn**: that z was computed between sets of different composition.
+we report that rather than a null.** A pair is admissible exactly when it does *not*
+overlap, so a surrogate that destroys overlap necessarily enlarges the
+admissible set: 930–972 pairs against the observed 839, which lies 8.6–13.1
+standard deviations below every arm's mean and outside all 2,000 draws. The
+switch rate is therefore scored on sets that differ by precisely the quantity
+under test, and it correlates with that count in the tight arms and not the
+wide ones (r = 0.40, 0.39, 0.24, 0.21, 0.14, −0.02, −0.11 from rotation
+through ±90 s jitter). Regressing each null rate on its own pair count and
+evaluating at 839 flips the sign of the comparison in **one** of the seven
+timestamp-moving arms — the ±2 s jitter, which was closest to a tie
+(0.5378 → 0.4835 against an observed 0.5340); five arms already pointed the
+same way and rotation does not flip. We report that adjustment as a
+diagnostic and decline to interpret it, since it extrapolates a decade of
+standard deviations outside its own support and conditions on a
+post-treatment quantity. The pre-registered reading of "z ≈ 0 at small
+jitter" as co-activity is **withdrawn** — not because the statistic came out
+null, but because it was never scoreable as specified.
 Detection floors make the same point from the other side — the smallest
 switch-rate excess any arm could have resolved at α = 0.05 is +2.0 to
 +2.7 percentage points, so nothing subtler than that was ever in range.
@@ -368,10 +382,13 @@ this corpus is **far below chance**:
 | statistic | observed | N4 interval-permutation | N2 rotate | N3 ±2 s |
 |---|---|---|---|---|
 | **turn-taking rate** (cross-speaker responses / all adjacent pairs) | **0.1360** (153/1,125) | 0.2337 (**z −6.97**) | 0.3121 (z −9.56) | *0.2650 (z −10.71)* |
-| **near-simultaneous mass** (overlap **or** response) | **0.4071** (458/1,125) | 0.4395 (**z −3.99**) | 0.4883 (z −7.26) | *0.4898 (z −11.71)* |
+| **near-simultaneous mass** (overlap **or** *any* response) | **0.4071** (458/1,125) | 0.4395 (**z −3.99**) | 0.4883 (z −7.26) | *0.4898 (z −11.71)* |
 | *rate among admissible switches (unstable denominator)* | *0.3415* (153/448) | *0.4983* | *0.5716* | *0.5873* |
 
-p = 0.0005 at the permutation floor in every arm shown. **We read N4 as the
+The second row counts responses without a speaker condition (172, not 153),
+deliberately: it must stay label-free so that relabelling cannot move it, and
+286 overlaps + 172 responses = 458. p = 0.0005 at the permutation floor in
+every arm shown. **We read N4 as the
 result and treat the jitter arms as upper bounds**, for a reason worth stating:
 a surrogate must leave same-speaker structure alone, and on the criterion
 matched to what is scored — the share of same-speaker admissible pairs falling
@@ -401,6 +418,42 @@ corpus whales either overlap, or wait appreciably longer than independence
 predicts; the band that Sharma et al.'s own definition picks out is depleted
 at both ends.
 
+**Calibration controls.** The registered arms carry negative controls (§4);
+this statistic needed its own, and two were run
+(`tools/exp08_response_controls.mjs`).
+
+*Zero-contingency.* Rebuilding whale B's timeline from its own interval
+multiset, independently of A, gives a corpus whose true cross-whale
+contingency is zero. Scored against each null, an unbiased null must return
+z ≈ 0. **N4 does: z = −0.19 ± 1.01. Rotation and ±2 s jitter do not:
+z = −4.43 ± 0.94 and −2.97 ± 0.82.** A large part of the apparent effect under
+those two families is the null's own bias rather than signal. Netting each arm against its own
+zero-contingency baseline leaves the N4 reading essentially unchanged at −6.8;
+the corrected values for rotation and jitter depend on how the
+zero-contingency corpus is built and we do not quote them. This is an independent reason to report N4 rather than the arm with the
+largest z.
+
+*Positive control.* Injecting genuine responders — moving a fraction *f* of
+B's codas into the 2 s post-offset window of the nearest preceding A coda —
+moves z monotonically from −7.04 at *f* = 0 through −3.86, +2.64 and +9.21 to
++12.75 at *f* = 1. The statistic detects responders when they are present, so
+its depletion is a detection rather than a blind spot.
+
+**One further asymmetry, which cuts against a simple chorusing reading.**
+Under any symmetric account of joint calling, overlap within a dyad should run
+about equally in both directions. It does not: **0.4712 (n = 365) one way
+against 0.3089 (n = 369) the other, p = 0.046** under a per-recording
+direction-flip null. (An unclustered two-proportion z reads 4.51 and is not
+the right test: the 734 pairs are nested in 65 recordings, and under the
+correct null the standard deviation of z is 2.26 rather than 1.) That is the
+signature a range or focal/non-focal difference would produce — the same
+channel as the propagation-delay limitation below — and we flag it as
+unexplained rather than fold it into the interpretation.
+
+The adjacency cap used throughout (30 s) is inert here: no pair of the 1,125
+exceeds it, the largest adjacent gap is 26.28 s, and the rate is unchanged at
+60 s or uncapped (0.1360 in all three).
+
 **A limitation that binds both results in this section.** `TsTo` records
 *arrival* time, not emission time, and the two whales are at different ranges
 from the recorder. Sharma et al.'s main text describes no propagation
@@ -410,8 +463,11 @@ intact at τ = ±0.25 s and attenuated but far from null at ±0.5 s; at
 τ = ±1.0 s — about 1.5 km of separation — the response-band depletion and the
 overlap excess reach their nulls simultaneously. No surrogate can detect this,
 because every surrogate is applied after the delay is already in the data.
-Both results therefore require the animals to have been within roughly 750 m
-of each other on average, which the public deposit cannot establish.
+Strictly, τ is the *difference* in the two animals' ranges to the recorder,
+not their separation from each other; the two coincide only when the whales
+and the recorder are roughly collinear. Both results therefore require that
+differential range to have been under roughly 750 m on average, which the
+public deposit cannot establish.
 
 **The median switch gap is not resolved, and we make no claim from it.** An
 earlier draft discarded it because "surrogates admit 930–972 pairs against
@@ -697,12 +753,13 @@ node tools/exp10_rubato_provenance.mjs  # §6 rubato-c row
 node tools/exp08_corrections.mjs        # §5.1 dual-tag table, self-overlaps,
                                         #      anatomy-neutral rate, floors
 node tools/exp08_response_window.mjs    # §5.1 response window (post-hoc)
+node tools/exp08_response_controls.mjs  # §5.1 calibration controls (post-hoc)
 node tools/exp12_coda_break.mjs         # §6.1 registered arm
 node tools/exp12_controls.mjs           # §6.1 link-broken null (post-hoc)
 GAPS=8 node tools/exp09_rubato_ornament.mjs   # §5.2 8 s arm (post-hoc)
 ```
 
-Four of these post-date the pre-registrations they revise and are labelled
+Five of these post-date the pre-registrations they revise and are labelled
 post-hoc wherever their results appear. The 8 s arm requires the `GAPS`
 override; without it the tool runs the registered sweep only.
 
