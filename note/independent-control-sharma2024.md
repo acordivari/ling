@@ -4,7 +4,7 @@
 structure) alongside experiments 09–10; that text author-approved 2026-09-08.
 §6.1 Bond paragraph and reference [7] added 2026-09-08 under a separate review
 pass; [7] verified against the bioRxiv record and repository 2026-09-08.
-Target venue PeerJ. Nothing here has been submitted
+Target venue Royal Society Open Science. Nothing here has been submitted
 anywhere. References [3]–[5] verified against primary sources 2026-08-08
 (Crossref/OpenReview/publisher records); [4] is a lightly-reviewed workshop
 paper and is characterised as such.**
@@ -823,12 +823,12 @@ relations between coda sequences of Dominica sperm whale pairs.
 finding structure and information in sperm whale vocalizations and behavior
 with machine learning. *NeurIPS 2025 Workshop on AI for Animal
 Communication* (2025); bioRxiv 10.1101/2024.10.31.621071.
-[6] Schulz, T. M., Whitehead, H., Gero, S. & Rendell, L. Overlapping and
-matching of codas in vocal interactions between sperm whales: insights into
-communication function. *Anim. Behav.* 76, 1977–1988 (2008).
 [5] Gubnitsky, G., Mevorach, Y., Gero, S., Gruber, D. F. & Diamant, R.
 Automatic detection and annotation of eastern Caribbean sperm whale codas.
 *Sci. Rep.* 15, 12790 (2025). doi:10.1038/s41598-025-97009-z
+[6] Schulz, T. M., Whitehead, H., Gero, S. & Rendell, L. Overlapping and
+matching of codas in vocal interactions between sperm whales: insights into
+communication function. *Anim. Behav.* 76, 1977–1988 (2008).
 [7] Bond, A. H. Geometric structure in sperm whale communication:
 hyperbolic embeddings, topological analysis, and adversarial robustness.
 *bioRxiv* (v1, 13 March 2026). doi:10.64898/2026.03.11.711226; code
