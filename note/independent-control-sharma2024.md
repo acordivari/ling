@@ -1,7 +1,10 @@
 # Calibrating exchange-level claims about sperm whale codas against surrogates: overlap, ornamentation and rubato under independent pre-registered control
 
 **Status: DRAFT, revised 2026-08-08 to carry experiment 08 (exchange
-structure) alongside experiments 09–10. Nothing here has been submitted
+structure) alongside experiments 09–10; that text author-approved 2026-09-08.
+§6.1 Bond paragraph and reference [7] added 2026-09-08 under a separate review
+pass; [7] verified against the bioRxiv record and repository 2026-09-08.
+Target venue PeerJ. Nothing here has been submitted
 anywhere. References [3]–[5] verified against primary sources 2026-08-08
 (Crossref/OpenReview/publisher records); [4] is a lightly-reviewed workshop
 paper and is characterised as such.**
@@ -672,6 +675,42 @@ chorusing, in the comparative literature's vocabulary — predicts every
 exchange-level result reported here, including the predictability that
 motivated the conversational reading.
 
+A third claim, from outside the CETI group, reaches the opposite conclusion on
+this same deposit and is reconciled the same way. Bond [7] reports that on
+`sperm-whale-dialogues.csv` cross-whale "response latency" averages 2.25 s (n
+= 2,225) against 4.68 s (n = 1,379) for same-whale "continuation", with KS D =
+0.56, and reads the 2.08× ratio as consistent with active turn-taking rather
+than independent vocalisation; he flags the non-independence within sessions
+and dyads himself and calls for hierarchical confirmation, but applies no
+surrogate. His released code defines the statistic as the onset-to-onset gap
+between consecutive rows within a recording, kept when it lies in (0, 30] s
+and binned by whether the speaker label matches. We reproduce it exactly
+(`tools/exp08_bond_latency.mjs`, post-hoc: 4.68 s, 2.25 s, ratio 2.08, D =
+0.560). His two bins are the corpus-wide adjacent-pair populations of §4
+(1,382 same-speaker, 2,239 cross-speaker) under that cap, and they differ by
+construction. A whale cannot overlap itself, so every same-whale gap is
+floored at the first coda's own duration (shortest observed 0.83 s; mean coda
+duration 0.92 s), whereas 901 of his 2,225 cross-whale gaps (40.5%) are pairs
+in which the second coda begins before the first has ended, with mean gap 0.39
+s. Those are the overlaps of §4, entered as short latencies. Removing them
+leaves 1,324 cross-whale pairs with mean gap 3.52 s, and the ratio falls from
+2.08 to 1.33 (D from 0.56 to 0.40). The remainder is not adjudicated by this
+decomposition. Cross-whale consecutive pairs arise only where two whales are
+calling, while every stretch in which one whale calls alone contributes
+same-whale pairs only, and a higher joint calling rate shortens the former
+without either whale responding to the other. That is the envelope confound
+the surrogates of §4 exist to remove, and under them the alternation and
+latency statistics on this corpus are not adjudicated (§5.1). Bond's ratio is
+therefore the overlap result of §4–§5.1 seen corpus-wide through an
+onset-to-onset lens, plus a residual this decomposition does not adjudicate —
+one that co-activity alone could produce and that no surrogate here bounds; it
+is consistent with the chorusing reading rather than evidence against it. We
+note that his analysis is on the same public deposit as ours, that his code is
+public under MIT, that he anticipated the p-value objection in his own text,
+and that for the turn-taking and Markov results together he names
+arousal-dependent call rate as a simpler explanation he could not rule out —
+the confound this decomposition makes quantitative.
+
 ## 7. What this does and does not show
 
 This is not a refutation of Sharma et al.'s analysis: their tests use
@@ -756,10 +795,11 @@ node tools/exp08_response_window.mjs    # §5.1 response window (post-hoc)
 node tools/exp08_response_controls.mjs  # §5.1 calibration controls (post-hoc)
 node tools/exp12_coda_break.mjs         # §6.1 registered arm
 node tools/exp12_controls.mjs           # §6.1 link-broken null (post-hoc)
+node tools/exp08_bond_latency.mjs       # §6.1 Bond latency reconciliation (post-hoc)
 GAPS=8 node tools/exp09_rubato_ornament.mjs   # §5.2 8 s arm (post-hoc)
 ```
 
-Five of these post-date the pre-registrations they revise and are labelled
+Six of these post-date the pre-registrations they revise and are labelled
 post-hoc wherever their results appear. The 8 s arm requires the `GAPS`
 override; without it the tool runs the registered sweep only.
 
@@ -789,3 +829,7 @@ communication function. *Anim. Behav.* 76, 1977–1988 (2008).
 [5] Gubnitsky, G., Mevorach, Y., Gero, S., Gruber, D. F. & Diamant, R.
 Automatic detection and annotation of eastern Caribbean sperm whale codas.
 *Sci. Rep.* 15, 12790 (2025). doi:10.1038/s41598-025-97009-z
+[7] Bond, A. H. Geometric structure in sperm whale communication:
+hyperbolic embeddings, topological analysis, and adversarial robustness.
+*bioRxiv* (v1, 13 March 2026). doi:10.64898/2026.03.11.711226; code
+github.com/ahb-sjsu/eris-ketos (MIT).
