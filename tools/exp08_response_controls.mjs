@@ -8,12 +8,16 @@
  * nobody has thought to attack yet. The registered arms have negative
  * controls (§4 Discipline); the response window had none.
  *
- *   C1 ZERO-CONTINGENCY CONTROL. Rebuild whale B's timeline from its own
- *      interval multiset, independently of A, so the true cross-whale
- *      contingency is ZERO by construction. Then score that synthetic corpus
- *      against each null. An unbiased null must return z ~ 0. Any systematic
- *      departure is the null's own bias and should be netted out of the
- *      reported z.
+ *   C1 ZERO-CONTINGENCY CONTROL. Rebuild whale B's timeline by a surrogate
+ *      draw, so cross-whale alignment is destroyed by construction, then score
+ *      that synthetic corpus against each null.
+ *      REVISED 2026-12-24. The first version built the synthetic corpus with
+ *      the N4 generator only and read N4's z ~ 0 as evidence that N4 alone is
+ *      unbiased. That was circular: a null scored on its own draws returns
+ *      z ~ 0 whatever its merits. The control now crosses every generator
+ *      with every null. The diagonal is guaranteed and carries no
+ *      information; only the off-diagonal cells do. The N4-generator row
+ *      reproduces the three values published in preprint v1.
  *
  *   C2 POSITIVE CONTROL. Inject genuine responders: with probability f, move
  *      one of B's codas into the 2 s post-offset window of the nearest
@@ -137,23 +141,30 @@ console.log(`observed R2 = ${fmt(R2of(recs))}\n`);
 
 // ---------------------------------------------------------------- C1
 rule("-");
-console.log("C1. ZERO-CONTINGENCY CONTROL — whale B rebuilt independently of A.");
-console.log("    True contingency is zero by construction. An unbiased null returns z ~ 0.");
+console.log("C1. ZERO-CONTINGENCY CONTROL — every generator crossed with every null.");
+console.log("    Rows build the synthetic corpus; columns score it. Mean z +/- sd, 50 corpora.");
+console.log("    [brackets] = null scored on its own draws: ~0 is guaranteed, not evidence.");
 rule("-");
 {
+  const FAMS = [["N4 ici-perm", "iciperm", null], ["N2 rotate", "rotate", null], ["N3 ±2 s", "jitter", 2]];
   const out = [];
-  for (const [label, mode, W] of [["N2 rotate", "rotate", null], ["N3 ±2 s", "jitter", 2], ["N4 ici-perm", "iciperm", null]]) {
-    const rngOuter = makeRng(SEED + 11);
-    const zs = [];
-    for (let rep = 0; rep < CONTROL_REPS / 4; rep++) {
-      // build a corpus with zero cross-whale contingency
-      const synth = recs.map((rs) => surrogate(rs, rngOuter, "iciperm", null) || rs);
-      zs.push(zAgainst(synth, mode, W, rngOuter));
+  console.log(`  ${"generator".padEnd(13)}` + FAMS.map(([l]) => l.padStart(20)).join(""));
+  for (const [generator, gMode, gW] of FAMS) {
+    const cells = [];
+    for (const [label, mode, W] of FAMS) {
+      const rngOuter = makeRng(SEED + 11);
+      const zs = [];
+      for (let rep = 0; rep < CONTROL_REPS / 4; rep++) {
+        const synth = recs.map((rs) => surrogate(rs, rngOuter, gMode, gW) || rs);
+        zs.push(zAgainst(synth, mode, W, rngOuter));
+      }
+      const f = zs.filter(Number.isFinite);
+      const m = mean(f), s = sd(f), circular = generator === label;
+      out.push({ generator, null: label, z: m, sd: s, circular });
+      const cell = `${fmt(m, 2)} +/- ${fmt(s, 2)}`;
+      cells.push((circular ? `[${cell}]` : cell).padStart(20));
     }
-    const m = mean(zs.filter(Number.isFinite)), s = sd(zs.filter(Number.isFinite));
-    out.push({ null: label, z: m, sd: s });
-    console.log(`  ${label.padEnd(13)} z = ${fmt(m, 2).padStart(6)} +/- ${fmt(s, 2)}   ` +
-                `${Math.abs(m) < 1 ? "unbiased" : "CARRIES BIAS — net this out of the reported z"}`);
+    console.log(`  ${generator.padEnd(13)}` + cells.join(""));
   }
   record.controls.zeroContingency = out;
 }

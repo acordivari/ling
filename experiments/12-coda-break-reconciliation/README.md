@@ -14,6 +14,16 @@ is computed. Experiment 11 was registered before its run but committed after
 it, leaving nothing external to bound the ordering — a gap its own review
 filed as a finding. This one closes that gap by construction.
 
+**Erratum, 2026-12-24.** The frozen text calls this the "corpus-disjoint
+branch". It is not disjoint. Assayag et al.'s corpus is
+[public](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction),
+and 2,788 of the 3,840 rows of `sperm-whale-dialogues.csv` share an exact
+(`REC`, `TsTo`) key with it. On the 2,782 uniquely keyed rows the whale index
+agrees every time. The two files are overlapping extracts of one annotation
+table, so a result here is not independent evidence about theirs. No statistic
+in this experiment changes. "Focal attribution is unrecoverable" is also out of
+date: their file supplies it for most of the shared rows.
+
 ## Question
 
 Assayag, Gero, Paradise & Diamant (*Bioacoustics* 35(4):472–500, 2026,

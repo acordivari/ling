@@ -185,6 +185,9 @@ measures, what it cannot, and the documented limits of its IPI estimator.
   (846 / 368 / 219 / 42 / 26 at 48k stereo, 44.1k mono, 120k stereo, 96k stereo,
   44.1k stereo), derived from WAV headers, in a dataset whose card states no such
   metadata exists.
+  **Update, 2026-12-24:** clip *length* recovers what click matching could not,
+  linking 1,382 of 1,501 clips to `DominicaCodas.csv`. Only 198 of the 3,840
+  dialogue rows gain audio.
 - [`07-vowel-artifact`](experiments/07-vowel-artifact/) — **open.** Is the
   published sperm whale coda-vowel distinction an artifact of recording or
   analysis configuration? Rendell's objection — that the "formants" are
@@ -246,19 +249,17 @@ measures, what it cannot, and the documented limits of its IPI estimator.
   by simultaneity and carry no information. Statistics are scored only over pairs
   where both a same-speaker and a cross-speaker continuation were physically
   possible.
-  **No turn-taking signal survives.** The naive switch-rate excess (z = +2.2)
-  is co-activity: against a ±2 s jitter surrogate that preserves the local
-  activity envelope, z = −0.3, and at ±5 s, z = 0.0. Against a bout-preserving
-  rotation the sign inverts to z = −8.1 — whales alternate *less* than a
-  scrambled arrangement.
-  **What does survive is the opposite of turn-taking.** 39.0% of adjacent
-  cross-speaker pairs overlap in time against 18.4–25.6% in every surrogate,
-  z = 9.6–12.7, **p = 0.0005 in all eight nulls**. Two independent DTags on the
-  same encounter agree on the rate (0.413/0.470, 0.583/0.611, 0.333/0.333),
-  which rules out random attribution error but not a systematic one. A third
-  statistic, median response gap, is reported and explicitly discounted: the
-  surrogates admit 930–972 comparable pairs against the observed 839, so the
-  comparison is not like with like.
+  **Overlap is above chance.** 0.254 of all adjacent pairs overlap in time,
+  against 0.156 under speaker rotation and 0.185 under interval permutation.
+  **The two planned alternation statistics cannot be scored here**: every
+  surrogate that moves timestamps also changes which pairs are eligible.
+  **A post-hoc measure is below chance.** Replies from the other whale within
+  2 s of a coda ending make up 0.136 of adjacent pairs, against 0.23–0.31
+  across nulls. The two results look like neighbouring parts of one timing
+  pattern, and a sound-travel delay of about 1 s would erase both. This
+  experiment was planned, not pre-registered. An earlier version of this entry
+  said "no turn-taking signal survives" and that dual tags rule out random
+  attribution error; both were withdrawn (see the errata in its README).
 
 ## Planned experiments
 

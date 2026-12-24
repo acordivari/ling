@@ -1,5 +1,12 @@
 # 08 — Do sperm whales take turns?
 
+> **Read this first (2026-12-24).** The headline and status below are the
+> original text, kept as written, and are **superseded**. Current reading:
+> overlap is above chance; the two planned alternation statistics cannot be
+> scored on this corpus; a post-hoc response-window rate is below chance. This
+> experiment was **planned, not pre-registered**. See
+> [erratum 4](#erratum-4-2026-12-24).
+
 **Status: COMPLETE.** Pre-registration below was written before the ladder ran;
 the prediction it records was correct, and the strongest result was not the one
 being predicted.
@@ -292,3 +299,53 @@ two rounds of review of the manuscript that reports it.
 
 The overlap excess itself survives every correction applied. Frozen text is
 left as written; `tools/exp08_corrections.mjs` produces the corrected figures.
+
+## Erratum 4, 2026-12-24
+
+**1. Planned, not pre-registered.** The plan and the results of this experiment
+entered git in the same commit (`e26c207`), so nothing outside this file shows
+which was written first. Read every "pre-registered" above as "planned".
+Experiments 09 and 10 have registrations committed before their results.
+
+**2. The zero-contingency control was circular.** It built its synthetic corpus
+with the N4 surrogate and then reported that N4 scores it at z ≈ 0, which is
+guaranteed. `tools/exp08_response_controls.mjs` now crosses every generator
+with every null (mean z ± sd, 50 corpora; brackets mark the uninformative cells):
+
+| corpus built by | scored by N4 | scored by N2 rotate | scored by N3 ±2 s |
+|---|---|---|---|
+| N4 | [−0.19 ± 1.01] | −4.43 ± 0.94 | −2.97 ± 0.82 |
+| N2 rotate | −0.04 ± 0.78 | [−0.34 ± 0.94] | 1.77 ± 1.23 |
+| N3 ±2 s | −0.83 ± 1.13 | −2.10 ± 0.82 | [0.30 ± 0.99] |
+
+N4 averages within 1 of zero on corpora it did not build, which the other two
+do not. That is evidence it does not manufacture depletion. It is not evidence
+of being unbiased: N4 fixes 22.8% of whale-B codas by construction and leaves
+49.9% within 1 s of where they were, so it is also the least disruptive null.
+Its |z| is a conservative reading, and chance for the response-window rate is
+better given as the range across nulls, 0.23–0.31.
+
+**3. Diagnostics that had no released tool.**
+`tools/exp08_exchange_diagnostics.mjs` (post-hoc, 2,000 draws) now computes them.
+
+- *Propagation delay.* A constant delay of ±0.25 s leaves both results intact,
+  ±0.5 s attenuates them (N4 z −5.8 / −3.9 for the response window, +7.8 / +4.5
+  for overlap) and ±1.0 s removes both. Preprint v1 stated this correctly.
+- *Onset-lag profile.* Cross-speaker codas are over-represented at 0–0.5 s after
+  the previous onset, under-represented at 1–3 s and over-represented at 4–6 s,
+  under all three nulls. The overlap excess and the response-window depletion
+  are neighbouring parts of one timing profile, not two independent findings.
+- *Leave deployments out.* Dropping both large deployments (sw061, sw085) leaves
+  N4 z = −3.5 and +4.4. Dropping the four largest leaves 315 pairs and
+  z = −2.0 and +2.5, so the results lean on the larger deployments.
+- *Gap octiles.* The switch share runs 0.92, 0.80, 0.63, 0.48, 0.40, 0.35, 0.33,
+  0.36. Preprint v1 says it falls "monotonically"; the last step rises.
+
+**4. The overlap asymmetry tracks the tagged whale.** The corpus of Assayag et
+al. (2026) is public and carries a focal flag for 1,060 of the 1,192 codas used
+here. Overlap is 0.452 when the focal (tagged) whale calls first (n = 281) and
+0.337 when it calls second (n = 285). That is the direction a propagation delay
+would produce. It is a description, not a test: no clustered null has been run.
+
+**5. Audio.** Most of these exchanges still have no public audio. See the
+erratum in [experiment 06](../06-audio-annotation-join/README.md).

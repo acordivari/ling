@@ -5,6 +5,18 @@
 The Result section is empty on purpose. No matching statistic has been computed
 against the real annotation table, and none will be until the gates below pass.
 
+**Erratum, 2026-12-24.** The conclusion below, "JOIN NOT RECOVERED", holds for
+click matching but not in general. Each clip is one coda plus 1.000 s of
+padding, a rule published in `Zer0dot/sperm-whale-coda-labels` (2026-11-23).
+Checked here from WAV headers alone: 1,382 of 1,501 clips fall in runs of five
+or more consecutive files whose length matches consecutive rows of
+`DominicaCodas.csv`, against 0 in ten shuffled controls. Two limits:
+
+- File `N.wav` is **not** `codaNUM2018 = N`; that shortcut fits 2 of 1,501 files.
+- The matched clips are catalogue IDs 610–5146. Only 198 of the 3,840 rows in
+  `sperm-whale-dialogues.csv` have a matched clip, nearly all from one
+  deployment (sw061). Experiment 08's exchanges mostly remain without audio.
+
 ## Question
 
 Sperm whale coda data is published as two disjoint artifacts:
